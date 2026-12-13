@@ -29,4 +29,4 @@ Edit `js/script.js`:
 - `EXCHANGE_RATES`: IDR per unit of foreign currency. Snapshot from 11 December 2026: SGD 14,223 and MYR 4,446, sourced from https://batam.co.id/expats/sgd-to-idr/. Update the rates, source, and both translated date notes together. These are indicative, not live rates.
 - `COPY`: all interface translations.
 
-The black/yellow/white wordmark is rendered with CSS. The site does not present unrelated stock photographs as actual fleet vehicles.
+The navbar and footer use the supplied logo in `assets/images/logo-rw-transport.png`; all four pages use `assets/images/favicon.png` as their favicon. The site does not present unrelated stock photographs as actual fleet vehicles.

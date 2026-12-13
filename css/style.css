@@ -504,3 +504,19 @@ body[data-page="contact"] .contact { min-height: 65vh; }
  body[data-page="about"] .about { padding-block: 55px; }
  body[data-page="contact"] .contact { justify-content: center; }
 }
+
+/* Official brand artwork: retain its original aspect ratio. */
+.logo img {
+ display: block;
+ width: 240px;
+ max-width: 100%;
+ height: auto;
+}
+footer .logo img { width: 210px; }
+@media (max-width: 650px) {
+ .navigation .logo { flex-shrink: 1; min-width: 0; }
+ .navigation .logo img { width: 165px; }
+}
+@media (max-width: 360px) {
+ .navigation .logo img { width: 140px; }
+}
