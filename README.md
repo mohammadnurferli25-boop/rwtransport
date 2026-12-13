@@ -93,8 +93,19 @@ FAQ, booking, and gallery) use the shared glass rules in `css/input.css`. These
 provide translucent backgrounds, subtle borders and shadows, and backdrop blur;
 text remains opaque. Browsers without backdrop-filter receive an opaque fallback.
 Shared typography controls heading scale, paragraph line height, form text, and
-price alignment. About-page centering and bottom-aligned fleet buttons are retained.
+price alignment. About-page text is left-aligned outside cards; card text remains centered. Fleet buttons stay bottom-aligned.
 
 Native smooth scrolling applies to same-page anchors and the scrollable mobile
 menu. It does not intercept wheel/touch input or animate page navigation. All smooth
 scrolling and transitions are disabled for `prefers-reduced-motion: reduce`.
+
+## Fleet card icons
+
+Fleet cards use the official [Heroicons](https://heroicons.com/) v2.2.0 outline SVGs
+from Tailwind Labs, vendored under `assets/icons/heroicons/` with their MIT license.
+The SVG paths are inlined in `FLEET_ICONS` in `js/script.js` so cards work without a
+CDN. Icons cover seat rows, transmission, self-drive, driver service, fuel, parking,
+mineral water, and the booking action. Every icon is accompanied by a text label;
+package benefits are explicitly grouped under “Driver package includes”. The water
+symbol uses Heroicons’ `beaker` vessel icon. Existing prices and service availability
+are unchanged.

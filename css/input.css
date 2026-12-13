@@ -119,6 +119,14 @@
  .price-row { @apply mt-3 flex min-h-7 items-center justify-between gap-3 text-sm; }
  .price-row strong { @apply text-lg font-semibold tabular-nums; }
  .price-row.unavailable strong { @apply text-sm font-medium text-muted; }
+ .fleet-icon { stroke-width:1.5; }
+ .service-label { @apply inline-flex min-w-0 items-center gap-2; }
+ .service-label .fleet-icon { @apply size-4 text-muted; }
+ .card-inclusions { @apply mt-5 rounded-control border border-white/80 bg-white/45 p-4; }
+ .card-inclusions-title { @apply mb-3 text-xs font-semibold leading-5 text-ink; }
+ .card-inclusions ul { @apply grid grid-cols-2 gap-x-3 gap-y-3; }
+ .card-inclusions li { @apply flex min-w-0 items-center gap-2 text-xs leading-5 text-muted; }
+ .card-inclusions .fleet-icon { @apply size-5 text-ink; }
  .card-action { @apply mt-auto pt-6; }
  .card-book { @apply h-12 w-full shrink-0 bg-ink text-white hover:bg-stone-700; }
  .rate-note { @apply mt-8 border-t border-line pt-5 text-xs leading-5 text-muted; }
@@ -193,19 +201,20 @@
  .support-band { @apply border-t border-line bg-paper; }
  .support-inner { @apply flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center; }
  .support-inner p { @apply mt-3 max-w-2xl text-muted; }
- .about-content { @apply text-center; }
- .about-content .breadcrumbs { @apply justify-center; }
- .about-content .page-intro h1,.about-content .page-intro p { @apply mx-auto; }
+ .about-content { @apply text-left; }
+ .about-content .breadcrumbs { @apply justify-start; }
+ .about-content .page-intro h1,.about-content .page-intro p { @apply ml-0 mr-auto; }
  .about-content .page-intro p:last-child { @apply max-w-3xl leading-8; }
- .about-summary { @apply mx-auto mb-10 max-w-3xl text-base leading-8 text-muted md:mb-12 md:text-lg; }
+ .about-summary { @apply ml-0 mr-auto mb-10 max-w-3xl text-base leading-8 text-muted md:mb-12 md:text-lg; }
  .about-content .info-card { @apply flex flex-col items-center; }
+ .about-content .info-card,.about-content .step { @apply text-center; }
  .about-content .info-card h3 { @apply flex items-center justify-center md:min-h-14; }
  .about-content .info-card p,.about-content .step p { @apply mx-auto max-w-sm leading-7; }
- .about-content .section-heading { @apply flex-col items-center justify-center; }
- .about-content .section-heading h2 { @apply mx-auto max-w-2xl; }
+ .about-content .section-heading { @apply flex-col items-start justify-start; }
+ .about-content .section-heading h2 { @apply ml-0 mr-auto max-w-2xl; }
  .about-content .step h3 { @apply mt-0 flex items-center justify-center md:min-h-14; }
- .about-content .support-inner { @apply flex-col items-center justify-center; }
- .about-content .support-inner h2,.about-content .support-inner p { @apply mx-auto max-w-2xl; }
+ .about-content .support-inner { @apply flex-col items-start justify-between md:flex-row md:items-center; }
+ .about-content .support-inner h2,.about-content .support-inner p { @apply ml-0 mr-auto max-w-2xl; }
  .site-footer { @apply bg-ink pt-14 text-sm leading-6 text-stone-400 md:pt-16; }
  .footer-grid { @apply grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_.8fr_1fr_1.2fr]; }
  .site-footer h2 { @apply mb-5 text-sm font-semibold tracking-normal text-white; }

@@ -372,6 +372,8 @@ const COPY = {
 };
 Object.assign(COPY.id, {"galleryTitle": "Galeri testimoni", "galleryIntro": "Cerita perjalanan pelanggan RW Transport, dalam foto.", "gallerySoon": "Foto segera hadir"});
 Object.assign(COPY.en, {"galleryTitle": "Testimonial gallery", "galleryIntro": "RW Transport customer journeys, in photos.", "gallerySoon": "Photo coming soon"});
+Object.assign(COPY.id, {packageIncludes:'Paket driver termasuk',includedDriver:'Driver',includedFuel:'BBM',includedParking:'Parkir',includedWater:'Air mineral'});
+Object.assign(COPY.en, {packageIncludes:'Driver package includes',includedDriver:'Driver',includedFuel:'Fuel',includedParking:'Parking',includedWater:'Mineral water'});
 let language='id',currency='IDR',category='all';
 try { language=localStorage.getItem('rw-language')==='en'?'en':'id'; const saved=localStorage.getItem('rw-currency'); if(Object.hasOwn(EXCHANGE_RATES,saved)) currency=saved; } catch {}
 const $=selector=>document.querySelector(selector);
@@ -382,8 +384,38 @@ function money(value){
  const prefix={IDR:'Rp',SGD:'S$',MYR:'RM '}[currency];
  return prefix+new Intl.NumberFormat(language==='id'?'id-ID':'en-SG',{minimumFractionDigits:currency==='IDR'?0:2,maximumFractionDigits:currency==='IDR'?0:2}).format(value/EXCHANGE_RATES[currency]);
 }
-function renderCar(car){
- return `<article class="car-card"><img class="fleet-image" src="assets/images/fleet/${car.image}" alt="${car.name}" width="${car.width}" height="${car.height}" loading="lazy" decoding="async"><div class="card-top"><span class="badge">${t(car.category)}</span><span class="card-number">${String(car.id).padStart(2,'0')} / 20</span></div><div class="car-body"><h3>${car.name}</h3><p class="description">${t(car.category+'Desc')}</p><div class="specs"><span>${icon("users")}${car.rows?car.rows+' '+t('rows'):t('confirmRows')}</span><span>${icon("settings")}${t(car.manual?'manual':'auto')}</span></div>${['self','driver'].map(service=>`<div class="price-row ${typeof car[service]!=='number'?'unavailable':''}"><span>${t(service)}</span><strong>${money(car[service])}</strong></div>`).join('')}<div class="card-action"><button class="card-book" data-book="${car.id}">${t('book')}${icon("arrow")}</button></div></div></article>`;
+// Heroicons v2.2.0, 24px outline, MIT — original files in assets/icons/heroicons/.
+const FLEET_ICONS = {
+  "fire": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z\"/>\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z\"/>",
+  "key": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z\"/>",
+  "beaker": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5\"/>",
+  "arrow-right": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/>",
+  "user-circle": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"/>",
+  "map-pin": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"/>\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z\"/>",
+  "cog-6-tooth": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z\"/>\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z\"/>",
+  "users": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z\"/>"
+};
+function fleetIcon(name) {
+ return `<svg class="icon fleet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">${FLEET_ICONS[name]}</svg>`;
+}
+function renderCar(car) {
+ const inclusions = car.driver === false ? '' : `
+  <div class="card-inclusions">
+   <p class="card-inclusions-title">${t('packageIncludes')}</p>
+   <ul>${[['user-circle','includedDriver'],['fire','includedFuel'],['map-pin','includedParking'],['beaker','includedWater']].map(([name,label]) => `<li>${fleetIcon(name)}<span>${t(label)}</span></li>`).join('')}</ul>
+  </div>`;
+ return `<article class="car-card">
+  <img class="fleet-image" src="assets/images/fleet/${car.image}" alt="${car.name}" width="${car.width}" height="${car.height}" loading="lazy" decoding="async">
+  <div class="card-top"><span class="badge">${t(car.category)}</span><span class="card-number">${String(car.id).padStart(2,'0')} / 20</span></div>
+  <div class="car-body">
+   <h3>${car.name}</h3>
+   <p class="description">${t(car.category+'Desc')}</p>
+   <div class="specs"><span>${fleetIcon('users')}${car.rows?car.rows+' '+t('rows'):t('confirmRows')}</span><span>${fleetIcon('cog-6-tooth')}${t(car.manual?'manual':'auto')}</span></div>
+   ${['self','driver'].map(service => `<div class="price-row ${typeof car[service]!=='number'?'unavailable':''}"><span class="service-label">${fleetIcon(service === 'self' ? 'key' : 'user-circle')}<span>${t(service)}</span></span><strong>${money(car[service])}</strong></div>`).join('')}
+   ${inclusions}
+   <div class="card-action"><button class="card-book" data-book="${car.id}">${t('book')}${fleetIcon('arrow-right')}</button></div>
+  </div>
+ </article>`;
 }
 function render(){
  document.documentElement.lang=language;
