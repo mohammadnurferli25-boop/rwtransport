@@ -1,2 +1,23 @@
-# rwtransport
-RWTransport Official Website 
+# RW Transport
+
+Static rental catalogue built with HTML, CSS, and vanilla JavaScript. Open `index.html` or serve the repository with `python3 -m http.server 8000`.
+
+## Content
+
+- 20 vehicles, filtered by City Car (1), MPV (9), SUV (5), VIP (2), and Minibus & Bus (3).
+- Indonesian / English, with saved language and currency preferences.
+- IDR base prices and estimated SGD / MYR conversions.
+- Driver packages include driver, parking, fuel, and mineral water.
+- Alphard, both Hiace models, and medium bus are driver-only. Only Hiace and bus are manual.
+
+## Configuration
+
+Edit `js/script.js`:
+
+- `WHATSAPP_NUMBER`: add the verified business number in international digits. Until configured, contact buttons show an honest unavailable message.
+- `FLEET`: prices are IDR per day; `false` means unavailable and `null` means awaiting a quote. Alphard driver pricing is still pending.
+- Seat rows describe typical model layouts, not verified individual units. Hiace and medium-bus layouts await confirmation.
+- `EXCHANGE_RATES`: IDR per unit of foreign currency. Snapshot from 11 December 2026: SGD 14,223 and MYR 4,446, sourced from https://batam.co.id/expats/sgd-to-idr/. Update the rates, source, and both translated date notes together. These are indicative, not live rates.
+- `COPY`: all interface translations.
+
+The black/yellow/white wordmark is rendered with CSS. The site does not present unrelated stock photographs as actual fleet vehicles.
