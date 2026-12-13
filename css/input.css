@@ -6,7 +6,7 @@
  --color-brand: #f5df19;
  --color-ink: #171918;
  --color-paper: #fafaf7;
- --color-muted: #646963;
+ --color-muted: #586158;
  --color-line: #e2e5df;
  --radius-control: 0.5rem;
  --radius-panel: 0.75rem;
@@ -21,7 +21,15 @@
 @layer base {
  html { @apply scroll-smooth scroll-pt-28; }
  body { @apply m-0 flex min-h-screen flex-col bg-white font-sans text-base leading-7 text-ink antialiased; }
- main { @apply flex-1; }
+ main {
+  @apply flex-1;
+  background: radial-gradient(ellipse 850px 650px at 0% 12%, #f5df1912, transparent 75%), radial-gradient(ellipse 900px 750px at 100% 55%, #bbcdbd24, transparent 75%), #f7f8f4;
+ }
+ body { font-optical-sizing:auto; }
+ main p { overflow-wrap:break-word; }
+ main h1 { font-size:clamp(2rem, 4vw, 3rem); line-height:1.16; letter-spacing:-0.035em; }
+ main h2 { font-size:clamp(1.5rem, 2.6vw, 2rem); line-height:1.25; letter-spacing:-0.025em; }
+ main h3 { line-height:1.4; letter-spacing:-0.015em; }
  h1,h2,h3 { @apply font-semibold text-balance; }
  h1 { @apply text-4xl leading-tight tracking-tight md:text-5xl; }
  h2 { @apply text-2xl leading-tight tracking-tight md:text-3xl; }
@@ -67,7 +75,7 @@
  .eyebrow { @apply mb-4 text-xs font-semibold uppercase leading-5 tracking-widest text-muted; }
  .hero { @apply border-b border-line bg-paper; }
  .hero-layout { @apply py-16 md:py-24; }
- .hero h1 { @apply max-w-4xl text-4xl leading-tight md:text-6xl; white-space:pre-line; }
+ .hero h1 { @apply max-w-4xl; font-size:clamp(2.25rem, 5vw, 3.75rem); line-height:1.12; letter-spacing:-0.035em; white-space:pre-line; }
  .hero-copy { @apply mt-6 max-w-2xl text-lg leading-8 text-muted; }
  .hero .eyebrow { @apply text-ink; }
  .hero-actions { @apply mt-8 flex flex-wrap gap-3; }
@@ -79,7 +87,7 @@
  .services { @apply border-b border-line py-14 md:py-16; }
  .services-grid { @apply grid gap-8 md:grid-cols-3; }
  .services-grid > div { @apply md:col-span-3; }
- .services article { @apply border-l border-line pl-6; }
+ .services article { @apply p-6 md:p-8; }
  .services article h3 { @apply mb-3 mt-4; }
  .services article p { @apply text-muted; }
  .number { @apply text-xs font-medium tabular-nums text-muted; }
@@ -130,11 +138,13 @@
  .prose h2 { @apply mb-4 mt-10; }
  .prose h2:first-child { @apply mt-0; }
  .prose p { @apply mb-6 text-muted; }
+ .prose p:last-child { margin-bottom:0; }
  .quick-links { @apply border-t border-line; }
+ .quick-links .info-grid { @apply md:grid-cols-2; }
  .quick-links h2 { @apply mb-8; }
  .quick-links .info-card { @apply flex items-center justify-between text-lg font-medium hover:bg-paper; }
  .faq-list { @apply max-w-4xl; }
- .faq-list details { @apply border-b border-line py-6; }
+ .faq-list details { @apply mb-4 p-5 md:p-6; }
  .faq-list summary { @apply flex list-none items-center justify-between gap-6 text-lg font-medium; }
  .faq-list summary::-webkit-details-marker { display:none; }
  .faq-list details[open] summary .icon { @apply rotate-45; }
@@ -143,14 +153,6 @@
  .faq-category:first-child { @apply mt-0; }
  .glass-stage {
   background: radial-gradient(ellipse at 5% 15%, #f5df1930, transparent 55%), radial-gradient(ellipse at 95% 85%, #b5c5b936, transparent 50%), #f6f7f2;
- }
- .glass-panel {
-  @apply rounded-panel border;
-  border-color: rgb(255 255 255 / 85%);
-  background: rgb(255 255 255 / 64%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 8px 28px rgb(23 25 24 / 6%);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
  }
  .contact-booking-layout { @apply grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]; }
  .contact-details { @apply grid min-w-0 gap-6; }
@@ -161,26 +163,17 @@
  .contact-booking-layout input,.contact-booking-layout select { background:rgb(255 255 255 / 80%); }
  .testimonial-gallery { @apply grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5; }
  .gallery-card { @apply min-w-0 overflow-hidden transition-shadow; }
- .gallery-card:hover { box-shadow: inset 0 1px 0 white, 0 12px 32px rgb(23 25 24 / 10%); }
  .gallery-card img { @apply block aspect-[3/4] h-auto w-full object-contain; }
  .gallery-card figcaption { @apply flex items-center gap-3 border-t border-white/80 px-4 py-4 text-xs text-muted; }
  .gallery-number { @apply font-medium tabular-nums text-ink; }
- @supports not ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) { .glass-panel { background:#fdfdf8; } }
  .contact-grid { @apply grid gap-6 md:grid-cols-2; }
  .contact-grid h2 { @apply mb-5 text-2xl; }
  .contact-number { @apply text-2xl font-semibold tracking-tight; }
  .contact-grid p { @apply mb-6; }
  .contact-grid address { @apply mb-6 max-w-sm text-muted; }
  .text-link,.footer-cta { @apply inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4; }
- .empty-state { @apply mx-auto max-w-3xl border-l-2 border-ink py-4 pl-8 md:pl-12; }
+ .empty-state { @apply mx-auto max-w-3xl p-6 md:p-10; }
  .empty-state p { @apply my-5 text-muted; }
- .article-list { @apply max-w-5xl; }
- .editorial-card { @apply border-b border-line py-10 first:pt-0; }
- .editorial-card h2 { @apply mb-5; }
- .editorial-card p:not(.eyebrow) { @apply mb-6 max-w-3xl text-muted; }
- .article-details { @apply mt-6 max-w-3xl rounded-panel bg-paper p-6; }
- .article-details summary { @apply flex items-center gap-3 text-sm font-semibold; }
- .article-details p { @apply mt-4; }
  .booking-layout { @apply grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]; }
  .booking-form { @apply grid gap-6 rounded-panel border border-line p-6 sm:grid-cols-2 md:p-8; }
  .booking-form label { @apply flex min-w-0 flex-col gap-2 text-sm font-medium; }
@@ -194,7 +187,7 @@
  .section-heading { @apply mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end; }
  .section-heading p { @apply max-w-xl text-muted; }
  .steps { @apply grid gap-8 md:grid-cols-3; }
- .step { @apply border-t border-line pt-6; }
+ .step { @apply p-6 md:p-8; }
  .step h3 { @apply mb-3 mt-4; }
  .step p { @apply text-muted; }
  .support-band { @apply border-t border-line bg-paper; }
@@ -224,11 +217,54 @@
  .footer-label { @apply mb-2 mt-5 block text-xs font-medium text-stone-500; }
  .footer-label:first-of-type { @apply mt-0; }
  .footer-bottom { @apply mt-12 flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs sm:flex-row; }
+ /* Shared glass surfaces across all eight pages. Keep text fully opaque. */
+ :is(.glass-panel,.car-card,.info-card,.booking-form,.booking-aside,.gallery-card,.empty-state,.step),
+ .services article,.faq-list details {
+  border:1px solid rgb(255 255 255 / 90%);
+  border-radius:var(--radius-panel);
+  background:linear-gradient(135deg, rgb(255 255 255 / 84%), rgb(255 255 255 / 58%));
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 95%), 0 6px 24px rgb(34 43 30 / 5%), 0 0 0 1px rgb(34 43 30 / 5%);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  transition:box-shadow 200ms ease, border-color 200ms ease;
+ }
+ .inclusion,.filter-btn:not(.active),.button-secondary {
+  background:rgb(255 255 255 / 65%);
+  border-color:rgb(209 216 204 / 85%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 95%);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+ }
+ main input,main select {
+  background-color:rgb(255 255 255 / 78%);
+  border-color:#ccd3c8;
+  box-shadow:inset 0 1px 0 white;
+ }
+ .booking-form .select-control select { @apply text-base font-normal; }
+ .booking-form label { @apply leading-6; }
+ .info-card p,.step p,.services article p,.prose p { @apply leading-7; }
+ .description { @apply leading-6; }
+ .price-row strong { @apply leading-7; }
+ .page-intro,.hero,.support-band { background-color:rgb(250 250 247 / 68%); }
+ .language select,.menu-toggle {
+  background-color:rgb(255 255 255 / 6%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / 9%);
+ }
+ .language select option { background-color:var(--color-ink); color:white; }
+ @media(hover:hover) {
+  :is(.car-card,.info-card,.gallery-card):hover {
+   box-shadow:inset 0 1px 0 white, 0 12px 32px rgb(34 43 30 / 9%), 0 0 0 1px rgb(34 43 30 / 8%);
+  }
+ }
+ @supports not ((backdrop-filter:blur(14px)) or (-webkit-backdrop-filter:blur(14px))) {
+  :is(.glass-panel,.car-card,.info-card,.booking-form,.booking-aside,.gallery-card,.empty-state,.step),
+  .services article,.faq-list details,.inclusion,.filter-btn:not(.active),.button-secondary { background:#fdfdf9; }
+ }
  @media(max-width:1100px) {
   .navigation { @apply min-h-20 flex-wrap gap-3 py-3; }
   .menu-toggle { @apply ml-auto inline-flex; }
   #navMenu { @apply order-4 hidden w-full flex-none grid-cols-2 gap-x-6 gap-y-0 border-t border-white/10 pt-3; }
-  #navMenu.show { @apply grid; }
+  #navMenu.show { @apply grid max-h-[75svh] overflow-y-auto overscroll-contain scroll-smooth; }
   .nav-links { @apply col-span-full grid w-full grid-cols-2 gap-x-6 gap-y-0; }
   #navMenu a { @apply py-3; }
   #navMenu .language { @apply col-span-full mt-3 justify-between gap-4 border-t border-white/10 py-4; }
@@ -236,5 +272,5 @@
  }
  @media(max-width:480px) { .navigation .logo img { @apply w-36; } }
  @media(max-width:380px) { .navigation .logo img { @apply w-32; } .navigation { @apply gap-2; } }
- @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+ @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 }

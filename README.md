@@ -10,7 +10,6 @@ Static rental catalogue built with HTML, Tailwind CSS, and vanilla JavaScript. O
 - `kontak.html`: official phone, WhatsApp, address, and map link.
 - `booking.html`: vehicle, service, date, and duration form that composes a WhatsApp message.
 - `testimoni.html`: invitation to share feedback; no fabricated testimonials.
-- `blog.html`: three short rental preparation guides.
 - `faq.html`: booking, payment, down payment, and deposit FAQs.
 - `privasi.html`: website storage, WhatsApp handoff, and service information.
 
@@ -62,7 +61,7 @@ no CDN or Tailwind browser runtime. See the [Tailwind CLI documentation](https:/
 - Booking includes an optional pickup location in the WhatsApp message, without
   persisting form data or sending a message automatically.
 
-Run `npm run check` for syntax and lightweight DOM-stub checks covering all nine
+Run `npm run check` for syntax and lightweight DOM-stub checks covering all eight
 pages, translation keys, local asset/link paths, fleet filtering and currency,
 and WhatsApp booking composition/service restrictions. These checks do not replace
 visual browser testing.
@@ -86,3 +85,16 @@ Repeat for slots 02–10. The gallery uses a 3:4 frame with `object-fit: contain
 so customer screenshots remain fully visible. The supplied SVG is a neutral empty
 placeholder, not a customer photo. Contact panels and gallery frames use the shared
 `glass-panel` style with blur, translucent backgrounds, and an opaque fallback.
+
+## Shared glass surfaces and scrolling
+
+All content card families (fleet, company information, service/step cards,
+FAQ, booking, and gallery) use the shared glass rules in `css/input.css`. These
+provide translucent backgrounds, subtle borders and shadows, and backdrop blur;
+text remains opaque. Browsers without backdrop-filter receive an opaque fallback.
+Shared typography controls heading scale, paragraph line height, form text, and
+price alignment. About-page centering and bottom-aligned fleet buttons are retained.
+
+Native smooth scrolling applies to same-page anchors and the scrollable mobile
+menu. It does not intercept wheel/touch input or animate page navigation. All smooth
+scrolling and transitions are disabled for `prefers-reduced-motion: reduce`.
