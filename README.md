@@ -30,3 +30,5 @@ Edit `js/script.js`:
 - `COPY`: all interface translations.
 
 The navbar and footer use the supplied logo in `assets/images/logo-rw-transport.png`; all four pages use `assets/images/favicon.png` as their favicon. The site does not present unrelated stock photographs as actual fleet vehicles.
+
+Fleet artwork is stored in `assets/images/fleet/` and explicitly matched to each vehicle in `FLEET`. Images retain their original aspect ratio with full-width, automatic-height rendering, without cropping.
