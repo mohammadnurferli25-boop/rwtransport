@@ -2,6 +2,15 @@
 
 Static rental catalogue built with HTML, CSS, and vanilla JavaScript. Open `index.html` or serve the repository with `python3 -m http.server 8000`.
 
+## Pages
+
+- `index.html`: home and service overview.
+- `armada.html`: vehicle catalogue, category filters, and currency selector.
+- `tentang.html`: company introduction and services.
+- `kontak.html`: booking contact.
+
+Every page shares the same navigation, stylesheet, and JavaScript. Language and currency preferences persist across pages through local storage.
+
 ## Content
 
 - 20 vehicles, filtered by City Car (1), MPV (9), SUV (5), VIP (2), and Minibus & Bus (3).

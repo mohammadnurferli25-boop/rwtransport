@@ -491,3 +491,16 @@ transition:none!important}
 
 h1,.about h2 {
 white-space:pre-line}
+
+/* Shared layout for the four standalone pages. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+nav a[aria-current="page"] { color: var(--yellow); }
+.page-title { font-size: clamp(28px,3.5vw,42px); letter-spacing: -1.5px; line-height: 1.15; margin: 0 0 22px; }
+.section-top .page-title { max-width: 620px; }
+body[data-page="about"] .about { padding-block: 100px; }
+body[data-page="contact"] .contact { min-height: 65vh; }
+@media(max-width:650px) {
+ body[data-page="about"] .about { padding-block: 55px; }
+ body[data-page="contact"] .contact { justify-content: center; }
+}

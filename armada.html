@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rental mobil RW Transport: 20 pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.">
+<title>Armada | RW Transport</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body data-page="fleet">
+<header><div class="container navigation">
+<a class="logo" href="index.html" aria-label="RW Transport"><span class="monogram">R<span>W</span></span><span><b>TRANS</b>PORT<small>YOUR JOURNEY, OUR PRIORITY</small></span></a>
+<button id="menuToggle" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+<nav id="navMenu"><a href="index.html" data-i18n="home">Beranda</a><a href="armada.html" data-i18n="fleet" aria-current="page">Armada</a><a href="tentang.html" data-i18n="about">Tentang kami</a><a href="kontak.html" data-i18n="contact">Kontak</a></nav>
+<label class="language"><span class="sr-only" data-i18n="language">Bahasa</span><select id="language"><option value="id">ID — Indonesia</option><option value="en">EN — English</option></select></label>
+</div></header>
+<main>
+<section id="fleet" class="fleet container"><div class="section-top"><div><p class="eyebrow" data-i18n="collection">PILIHAN ARMADA</p><h1 class="page-title" data-i18n="fleetTitle">Temukan teman perjalanan Anda.</h1></div><label class="currency-label"><span data-i18n="currency">Mata uang</span><select id="currency"><option value="IDR">IDR · Rp</option><option value="SGD">SGD · S$</option><option value="MYR">MYR · RM</option></select></label></div>
+<div id="filters" class="filters" role="group" aria-label="Kategori armada"></div>
+<div class="catalog-meta"><p id="resultCount" role="status"></p><span data-i18n="daily">Harga per hari</span></div>
+<div class="inclusion"><span>✓</span><p data-i18n="included">Semua paket dengan driver termasuk parkir, BBM, dan air mineral.</p></div>
+<p class="note" data-i18n="seatNote">Jumlah baris mengikuti konfigurasi umum model; susunan kursi unit aktual perlu dikonfirmasi. Semua armada matic, kecuali Hiace dan bus (manual).</p>
+<div id="fleetGrid" class="fleet-grid"></div>
+<noscript>Aktifkan JavaScript untuk melihat katalog armada dan harga. / Enable JavaScript to view the fleet and prices.</noscript>
+<div class="rate-note"><p id="rateNote"></p><a href="https://batam.co.id/expats/sgd-to-idr/" target="_blank" rel="noopener noreferrer" data-i18n="rateSource">Sumber kurs referensi ↗</a></div>
+</section>
+</main>
+<footer><div class="container"><a class="logo" href="index.html"><span><b>RW TRANS</b>PORT</span></a><p>© <span id="year"></span> RW Transport. <span data-i18n="rights">Hak cipta dilindungi.</span></p><a href="armada.html" data-i18n="backFleet">Lihat armada ↑</a></div></footer>
+</body></html>
