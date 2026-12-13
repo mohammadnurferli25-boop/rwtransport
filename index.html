@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RWTransport menyediakan layanan rental mobil dengan driver dan lepas kunci.">
+    <title>RWTransport | Car Rental & Transportation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-wrapper">
+        <a href="#" class="logo">
+            <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+            <span>RW<span class="logo-highlight">TRANSPORT</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#home" class="active">Home</a>
+            <a href="#services">Layanan</a>
+            <a href="#fleet">Armada</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#contact">Kontak</a>
+            <a href="#fleet" class="nav-button">Booking Sekarang <i class="fas fa-arrow-right"></i></a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="hero-label">
+            <i class="fas fa-star"></i> YOUR JOURNEY, OUR PRIORITY
+        </div>
+
+        <h1>Perjalanan Nyaman,<br>
+            <span>Dimulai Bersama Kami.</span>
+        </h1>
+
+        <p>
+            Nikmati perjalanan lebih mudah dan nyaman bersama RWTransport.
+            Tersedia layanan rental mobil dengan driver maupun lepas kunci.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#fleet" class="btn-primary">
+                Lihat Armada <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#services" class="btn-outline">
+                Jelajahi Layanan
+            </a>
+        </div>
+
+        <div class="hero-features">
+            <div><i class="fas fa-check-circle"></i> Pilihan Armada</div>
+            <div><i class="fas fa-check-circle"></i> Booking Mudah</div>
+            <div><i class="fas fa-check-circle"></i> Driver Profesional</div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+    <div class="container trust-grid">
+        <div class="trust-item">
+            <i class="fas fa-car"></i>
+            <div>
+                <strong>Pilihan Armada</strong>
+                <span>Sesuai kebutuhan Anda</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-user-tie"></i>
+            <div>
+                <strong>Driver</strong>
+                <span>Untuk perjalanan nyaman</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-key"></i>
+            <div>
+                <strong>Lepas Kunci</strong>
+                <span>Lebih fleksibel</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-headset"></i>
+            <div>
+                <strong>Booking Mudah</strong>
+                <span>Hubungi kami langsung</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">LAYANAN KAMI</span>
+            <h2>Pilih Cara Perjalanan <span>Anda</span></h2>
+            <p>Kami menyediakan pilihan layanan rental mobil yang fleksibel untuk kebutuhan perjalanan Anda.</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+                <span class="service-number">01</span>
+                <h3>Rental Dengan Driver</h3>
+                <p>Perjalanan lebih santai tanpa perlu menyetir sendiri. Nikmati perjalanan bersama driver.</p>
+                <a href="#fleet" class="service-link">Lihat Armada <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="service-card featured-service">
+                <div class="service-icon"><i class="fas fa-key"></i></div>
+                <span class="service-number">02</span>
+                <h3>Rental Lepas Kunci</h3>
+                <p>Lebih bebas menentukan perjalanan dan waktu sesuai kebutuhan Anda.</p>
+                <a href="#fleet" class="service-link">Lihat Armada <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FLEET -->
+<section class="section fleet-section" id="fleet">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">ARMADA KAMI</span>
+            <h2>Temukan Mobil <span>Favorit Anda</span></h2>
+            <p>Pilih kendaraan yang sesuai dengan kebutuhan perjalanan Anda.</p>
+        </div>
+
+        <div class="fleet-filter">
+            <button class="filter-btn active" data-filter="all">Semua Armada</button>
+            <button class="filter-btn" data-filter="city">City Car</button>
+            <button class="filter-btn" data-filter="family">Family Car</button>
+            <button class="filter-btn" data-filter="premium">Premium</button>
+        </div>
+
+        <div class="fleet-grid">
+
+            <article class="car-card" data-category="city">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85" alt="Mobil city car">
+                    <span class="car-badge">City Car</span>
+                </div>
+                <div class="car-info">
+                    <h3>City Car</h3>
+                    <p class="car-description">Praktis untuk perjalanan harian dan dalam kota.</p>
+                    <div class="car-specs">
+                        <span><i class="fas fa-users"></i> 5 Penumpang</span>
+                        <span><i class="fas fa-cog"></i> Automatic / Manual</span>
+                    </div>
+                    <div class="car-price">
+                        <div><small>Harga rental</small><strong>Hubungi Kami</strong></div>
+                        <button class="book-btn" onclick="bookCar('City Car')">Booking <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="car-card" data-category="family">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85" alt="Mobil family car">
+                    <span class="car-badge">Family Car</span>
+                </div>
+                <div class="car-info">
+                    <h3>Family Car</h3>
+                    <p class="car-description">Nyaman untuk keluarga dan perjalanan bersama.</p>
+                    <div class="car-specs">
+                        <span><i class="fas fa-users"></i> 7 Penumpang</span>
+                        <span><i class="fas fa-cog"></i> Automatic</span>
+                    </div>
+                    <div class="car-price">
+                        <div><small>Harga rental</small><strong>Hubungi Kami</strong></div>
+                        <button class="book-btn" onclick="bookCar('Family Car')">Booking <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="car-card" data-category="premium">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85" alt="Mobil premium">
+                    <span class="car-badge">Premium</span>
+                </div>
+                <div class="car-info">
+                    <h3>Premium Car</h3>
+                    <p class="car-description">Pilihan kendaraan premium untuk perjalanan spesial.</p>
+                    <div class="car-specs">
+                        <span><i class="fas fa-users"></i> Sesuai Unit</span>
+                        <span><i class="fas fa-cog"></i> Automatic</span>
+                    </div>
+                    <div class="car-price">
+                        <div><small>Harga rental</small><strong>Hubungi Kami</strong></div>
+                        <button class="book-btn" onclick="bookCar('Premium Car')">Booking <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+        <p class="fleet-note">* Armada, ketersediaan, spesifikasi, dan harga dapat dikonfirmasi melalui WhatsApp.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+    <div class="container about-grid">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85" alt="Kendaraan RWTransport">
+            <div class="about-stamp">
+                <i class="fas fa-car-side"></i>
+                <strong>RWTRANSPORT</strong>
+                <span>Your Travel Partner</span>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <span class="section-tag">TENTANG KAMI</span>
+            <h2>Partner Perjalanan <span>Terbaik Anda</span></h2>
+            <p>
+                RWTransport hadir untuk membantu kebutuhan transportasi Anda
+                dengan pilihan rental mobil yang fleksibel dan praktis.
+            </p>
+            <p>
+                Baik untuk kebutuhan pribadi, keluarga, bisnis, maupun perjalanan lainnya,
+                kami menyediakan layanan rental dengan driver dan lepas kunci.
+            </p>
+
+            <div class="about-points">
+                <div><i class="fas fa-check-circle"></i> Pilihan layanan fleksibel</div>
+                <div><i class="fas fa-check-circle"></i> Proses pemesanan praktis</div>
+                <div><i class="fas fa-check-circle"></i> Pilihan kendaraan beragam</div>
+            </div>
+
+            <a href="#contact" class="btn-primary">Hubungi Kami <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container cta-content">
+        <span>LET'S START YOUR JOURNEY</span>
+        <h2>Butuh Mobil Untuk Perjalanan Anda?</h2>
+        <p>Hubungi RWTransport dan konsultasikan kebutuhan rental mobil Anda.</p>
+        <a href="#" onclick="contactWhatsApp(); return false;" class="btn-light">
+            <i class="fab fa-whatsapp"></i> Hubungi Kami Sekarang
+        </a>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">HUBUNGI KAMI</span>
+            <h2>Siap Menemani <span>Perjalanan Anda</span></h2>
+            <p>Hubungi kami untuk informasi armada, harga, dan pemesanan.</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <h3>Booking Melalui WhatsApp</h3>
+            <p>Konsultasikan kebutuhan rental mobil Anda secara langsung.</p>
+            <a href="#" onclick="contactWhatsApp(); return false;" class="btn-primary">
+                Chat WhatsApp <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-main">
+        <div class="footer-brand">
+            <a href="#" class="logo footer-logo">
+                <span class="logo-icon"><i class="fas fa-car-side"></i></span>
+                <span>RW<span class="logo-highlight">TRANSPORT</span></span>
+            </a>
+            <p>Solusi rental mobil untuk perjalanan yang lebih nyaman dan fleksibel.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navigasi</h4>
+            <a href="#home">Home</a>
+            <a href="#services">Layanan</a>
+            <a href="#fleet">Armada</a>
+            <a href="#about">Tentang Kami</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Layanan</h4>
+            <a href="#services">Rental Dengan Driver</a>
+            <a href="#services">Rental Lepas Kunci</a>
+            <a href="#contact">Booking Mobil</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Kontak</h4>
+            <a href="#contact">WhatsApp</a>
+            <a href="#contact">Informasi Rental</a>
+        </div>
+    </div>
+
+    <div class="container footer-bottom">
+        <p>© <span id="year"></span> RWTransport. All Rights Reserved.</p>
+        <p>Your Journey, Our Priority.</p>
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="#" class="floating-wa" onclick="contactWhatsApp(); return false;" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/script.js"></script>
+</body>
+</html>
