@@ -1,6 +1,6 @@
 # RW Transport
 
-Static rental catalogue built with HTML, CSS, and vanilla JavaScript. Open `index.html` or serve the repository with `python3 -m http.server 8000`.
+Static rental catalogue built with HTML, Tailwind CSS, and vanilla JavaScript. Open `index.html` or serve the repository with `python3 -m http.server 8000`.
 
 ## Pages
 
@@ -34,10 +34,55 @@ Edit `js/script.js`:
 - `EXCHANGE_RATES`: IDR per unit of foreign currency. Snapshot from 11 December 2026: SGD 14,223 and MYR 4,446, sourced from https://batam.co.id/expats/sgd-to-idr/. Update the rates, source, and both translated date notes together. These are indicative, not live rates.
 - `COPY`: all interface translations.
 
-The navbar and footer use the supplied logo in `assets/images/logo-rw-transport.png`; all pages use `assets/images/favicon.png` as their favicon. The site does not present unrelated stock photographs as actual fleet vehicles.
+The navbar and footer use the supplied logo in `assets/images/logo-navbar-web-rw-travel.png`; all pages use `assets/images/favicon.png` as their favicon. The site does not present unrelated stock photographs as actual fleet vehicles.
 
 Fleet artwork is stored in `assets/images/fleet/` and explicitly matched to each vehicle in `FLEET`. Images retain their original aspect ratio with full-width, automatic-height rendering, without cropping.
 
 ## Revision content
 
 Company profile, experience claims, address, and FAQ follow the supplied business copy. Testimonials remain empty until real customer feedback and publication permission are supplied. No example-company contact details, unconfirmed email address, or opening hours are published. The booking form opens WhatsApp; availability and payment are confirmed by the admin.
+
+## Design and build
+
+Install the locked dependencies with `npm ci`, then run `npm run build` to compile
+`css/input.css` into the committed `css/style.css`. Use `npm run dev` to watch CSS,
+HTML, and JavaScript changes. Deployment only requires the static files; there is
+no CDN or Tailwind browser runtime. See the [Tailwind CLI documentation](https://tailwindcss.com/docs/installation/tailwind-cli).
+
+- Inter variable font is served locally from `assets/fonts/`, with its OFL license.
+- Typography uses a shared Tailwind scale: 12px labels, 14px secondary text and
+  controls, 16px body, 20px card headings, 24–30px section headings, and 36–48px page
+  titles. The home headline scales to 60px on larger screens.
+- Controls use `rounded-control` (8px); panels use `rounded-panel` (12px).
+- Inline SVG icons share a 24px viewBox, a 20px display size, and a 1.75px stroke.
+  Translation text is separate from the SVG so language changes preserve icons.
+- The navigation switches to a keyboard-accessible menu below 1100px; content
+  grids adapt to narrow screens, and reduced-motion preferences are respected.
+- The home hero contains copy and actions only; the decorative RW card is removed.
+- Booking includes an optional pickup location in the WhatsApp message, without
+  persisting form data or sending a message automatically.
+
+Run `npm run check` for syntax and lightweight DOM-stub checks covering all nine
+pages, translation keys, local asset/link paths, fleet filtering and currency,
+and WhatsApp booking composition/service restrictions. These checks do not replace
+visual browser testing.
+
+## Contact booking and testimonial gallery
+
+`kontak.html` now includes the same WhatsApp booking form and validation as
+`booking.html`. Both use the shared handler in `js/script.js`.
+
+The testimonial gallery contains **10 empty image slots** in `testimoni.html`.
+To add a photo:
+
+1. Place it in `assets/images/testimonials/`, e.g. `testimoni-01.jpg`.
+2. Find the corresponding `<!-- SLOT 01 -->` comment in `testimoni.html`.
+3. Replace that image's `src="assets/images/testimonials/placeholder.svg"` with
+   `src="assets/images/testimonials/testimoni-01.jpg"` and add a descriptive `alt`.
+4. Replace its “Foto segera hadir” caption and remove `data-i18n="gallerySoon"`
+   from that caption so language switching does not overwrite your custom text.
+
+Repeat for slots 02–10. The gallery uses a 3:4 frame with `object-fit: contain`,
+so customer screenshots remain fully visible. The supplied SVG is a neutral empty
+placeholder, not a customer photo. Contact panels and gallery frames use the shared
+`glass-panel` style with blur, translucent backgrounds, and an opaque fallback.

@@ -1,0 +1,43 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync('js/script.js','utf8');
+const pages=fs.readdirSync('.').filter(x=>x.endsWith('.html'));
+for(const page of pages){
+ const html=fs.readFileSync(page,'utf8');
+ const nodes={};
+ for(const match of html.matchAll(/id="([^"]+)"/g)) {assert(!nodes['#'+match[1]],`Duplicate ID ${page}: ${match[1]}`);nodes['#'+match[1]]=element();}
+ function element(){return {value:'',textContent:'',innerHTML:'',listeners:{},addEventListener(e,f){this.listeners[e]=f},setAttribute(){},focus(){},reportValidity(){return true},classList:{toggle(){return true},remove(){}},querySelector(){return element()}}}
+ const trans=[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>({...element(),dataset:{i18n:m[1]}}));
+ const doc={addEventListener(){},body:{dataset:{page:html.match(/data-page="([^"]+)"/)[1]}},documentElement:{},querySelector(s){if(s.startsWith('meta'))return element();if(s.includes('option'))return element();return nodes[s]||null},querySelectorAll(){return trans}};
+ let opened='';const ctx={document:doc,localStorage:{getItem(){return null},setItem(){}},Intl,Date,URLSearchParams,location:{search:'?vehicle=1'},window:{open(url){opened=url}}};
+ if(nodes['#bookingService']){nodes['#bookingService'].value='self';nodes['#bookingVehicle'].value='1';}
+ vm.runInNewContext(source,ctx);
+ for(const lang of ['id','en']){
+  nodes['#language'].listeners.change({target:{value:lang}});
+  for(const el of trans)assert.equal(typeof el.textContent,'string',`${page} missing ${lang}: ${el.dataset.i18n}`);
+  assert(!doc.title.includes('undefined'));
+ }
+ if(page==='armada.html'){
+  assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,20);
+  nodes['#filters'].listeners.click({target:{closest(){return {dataset:{filter:'vip'}}}}});
+  assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,2);
+  nodes['#currency'].listeners.change({target:{value:'SGD'}});assert(nodes['#fleetGrid'].innerHTML.includes('S$'));
+ }
+ if(page==='booking.html'||page==='kontak.html'){
+  assert.equal(nodes['#bookingService'].value,'driver','Alphard cannot be self-drive');
+  nodes['#bookingPickup'].value='Bandara Hang Nadim & terminal';nodes['#bookingDate'].value='2026-12-20';nodes['#bookingDays'].value='3';
+  nodes['#bookingForm'].listeners.submit({preventDefault(){}});
+  const url=new URL(opened);assert.equal(url.pathname,'/6287831700241');assert(url.searchParams.get('text').includes('Toyota New Alphard'));assert(url.searchParams.get('text').includes('2026-12-20'));assert(url.searchParams.get('text').includes('3 days'));assert(url.searchParams.get('text').includes('Bandara Hang Nadim & terminal'));
+  for (const carId of ['1','10','11','20']) { nodes['#bookingVehicle'].value=carId; nodes['#bookingService'].value='self'; nodes['#bookingVehicle'].listeners.change(); assert.equal(nodes['#bookingService'].value,'driver'); }
+  nodes['#bookingVehicle'].value='9'; nodes['#bookingService'].value='self'; nodes['#bookingVehicle'].listeners.change(); assert.equal(nodes['#bookingService'].value,'self');
+ }
+ for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+  const target=match[1].split(/[?#]/)[0];if(!target||/^[a-z]+:/i.test(target))continue;
+  assert(fs.existsSync(target),`${page}: missing ${target}`);
+ }
+ assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
+ if(page==='testimoni.html') assert.equal((html.match(/class="gallery-card glass-panel"/g)||[]).length,10);
+ assert(!html.includes('hero-art'), 'Removed hero decoration');
+ assert(html.includes('css/style.css'));
+ assert(!/castellotravel|6588564049|Paragon Hill/i.test(html));
+ console.log(`PASS ${page}: links, IDs, ID/EN rendering${page==='booking.html'?', booking constraints and WhatsApp message':''}`);
+}
