@@ -498,3 +498,54 @@ document.addEventListener('keydown', event => {
   $('#menuToggle').focus();
  }
 });
+
+// Framer-style motion using native browser animations; content stays visible without JS.
+(() => {
+ if (!window.matchMedia || !window.IntersectionObserver || !document.documentElement.animate) return;
+ const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+ const seen = new WeakSet();
+ const active = new Set();
+ const targets = '.hero-layout > *, .page-intro .site-container > *, .section-top, .section-heading, .services-grid > *, .car-card, .info-card, .gallery-card, .step, .faq-list details, .booking-form, .booking-aside, .contact-grid > *, .about-summary, .prose > *, .support-inner > *, .footer-grid > *';
+ const observer = new window.IntersectionObserver(entries => {
+  const visible = entries.filter(entry => entry.isIntersecting);
+  visible.forEach((entry, index) => {
+   observer.unobserve(entry.target);
+   if (preference.matches || !entry.target.isConnected) return;
+   const animation = entry.target.animate([
+    { opacity: 0, transform: 'translateY(22px)' },
+    { opacity: 1, transform: 'translateY(0)' }
+   ], { duration: 650, delay: Math.min(index, 4) * 65, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+   active.add(animation);
+   animation.onfinish = animation.oncancel = () => active.delete(animation);
+  });
+ }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+ function observeContent() {
+  document.querySelectorAll(targets).forEach(element => {
+   if (seen.has(element)) return;
+   seen.add(element);
+   if (!preference.matches) observer.observe(element);
+  });
+ }
+ observeContent();
+ // Fleet cards are recreated by category, language, and currency changes.
+ if (window.MutationObserver) {
+  const updates = new window.MutationObserver(records => {
+   records.forEach(record => record.removedNodes.forEach(node => {
+    if (node.nodeType === 1) observer.unobserve(node);
+   }));
+   observeContent();
+  });
+  document.querySelectorAll('#fleetGrid, #featuredGrid').forEach(grid => updates.observe(grid, { childList: true }));
+ }
+ // Keyboard focus must never wait for a reveal animation.
+ document.addEventListener('focusin', () => {
+  active.forEach(animation => {
+   if (animation.effect.target.contains(document.activeElement)) animation.cancel();
+  });
+ });
+ preference.addEventListener('change', () => {
+  if (!preference.matches) return;
+  observer.disconnect();
+  active.forEach(animation => animation.cancel());
+ });
+})();
