@@ -281,8 +281,9 @@
  }
  .hero-actions .button-secondary:hover { background:rgb(255 255 255 / 28%); }
  @media(max-width:1023px) {
-  /* Keep the copy above the subjects; crop the unused road below the cars. */
-  .hero-layout { max-width:40rem; padding:1.25rem 1rem 96vw; text-align:center; }
+  /* Fit the copy and artwork into the viewport below the mobile navigation. */
+  .hero { display:grid; grid-template-rows:auto minmax(12rem,1fr); height:calc(100svh - 81px); min-height:34rem; }
+  .hero-layout { max-width:40rem; padding:1rem 1rem .5rem; text-align:center; }
   .hero .eyebrow { margin-bottom:.5rem; font-size:.625rem; line-height:1.5; }
   .hero h1 { font-size:clamp(1.5rem, 6.4vw, 2.25rem); line-height:1.15; white-space:normal; }
   .hero-copy { margin-top:.75rem; font-size:.875rem; line-height:1.5; }
@@ -292,10 +293,18 @@
   .hero-bottom { margin-top:1rem; padding-top:.75rem; justify-content:center; gap:.375rem .75rem; font-size:.6875rem; line-height:1.5; }
   .hero-bottom span { gap:.25rem; }
   .hero-bottom .icon { width:.875rem; height:.875rem; }
-  .hero-picture { position:absolute; inset:auto 0 -12vw; }
+  .hero-picture {
+   position:relative; min-height:0; overflow:hidden; isolation:isolate;
+   mask-image:linear-gradient(to bottom, transparent, #000 12%);
+  }
+  .hero-picture::before {
+   content:""; position:absolute; inset:-1rem; z-index:-1;
+   background:url('../assets/images/hero-banner-mobile-rw.jpg') center bottom / cover;
+   filter:blur(16px);
+  }
   .hero-banner {
-   width:100%; height:auto; aspect-ratio:9 / 16; object-fit:contain;
-   mask-image:linear-gradient(to bottom, transparent, #000 15%);
+   position:absolute; bottom:0; width:100%; height:166.667%; max-width:none;
+   aspect-ratio:auto; object-fit:contain; object-position:center bottom;
   }
  }
  @media(max-width:359px) {
