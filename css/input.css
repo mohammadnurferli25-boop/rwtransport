@@ -281,21 +281,26 @@
  }
  .hero-actions .button-secondary:hover { background:rgb(255 255 255 / 28%); }
  @media(max-width:1023px) {
-  .hero-layout { max-width:40rem; padding:2rem 1.5rem 1.5rem; text-align:center; }
-  .hero .eyebrow { margin-bottom:.75rem; font-size:.6875rem; }
-  .hero h1 { font-size:clamp(1.75rem, 7.5vw, 2.75rem); line-height:1.15; white-space:normal; }
-  .hero-copy { margin-top:1rem; font-size:1rem; line-height:1.65; }
-  .hero-actions { margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr; gap:.625rem; }
-  .hero-actions .button { padding:.75rem .625rem; font-size:.8125rem; gap:.375rem; }
+  /* Keep the copy above the subjects; crop the unused road below the cars. */
+  .hero-layout { max-width:40rem; padding:1.25rem 1rem 96vw; text-align:center; }
+  .hero .eyebrow { margin-bottom:.5rem; font-size:.625rem; line-height:1.5; }
+  .hero h1 { font-size:clamp(1.5rem, 6.4vw, 2.25rem); line-height:1.15; white-space:normal; }
+  .hero-copy { margin-top:.75rem; font-size:.875rem; line-height:1.5; }
+  .hero-actions { margin-top:1rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .hero-actions .button { min-width:0; min-height:2.75rem; padding:.5rem; font-size:.75rem; line-height:1.35; gap:.25rem; }
   .hero-actions .icon { width:1rem; height:1rem; }
-  .hero-bottom { margin-top:1.5rem; padding-top:1rem; justify-content:center; gap:.5rem 1rem; font-size:.75rem; }
-  .hero-bottom .icon { width:1rem; height:1rem; }
-  .hero-picture { position:relative; aspect-ratio:9 / 16; }
-  .hero-banner { position:static; width:100%; height:auto; aspect-ratio:9 / 16; object-fit:contain; }
+  .hero-bottom { margin-top:1rem; padding-top:.75rem; justify-content:center; gap:.375rem .75rem; font-size:.6875rem; line-height:1.5; }
+  .hero-bottom span { gap:.25rem; }
+  .hero-bottom .icon { width:.875rem; height:.875rem; }
+  .hero-picture { position:absolute; inset:auto 0 -12vw; }
+  .hero-banner {
+   width:100%; height:auto; aspect-ratio:9 / 16; object-fit:contain;
+   mask-image:linear-gradient(to bottom, transparent, #000 15%);
+  }
  }
  @media(max-width:359px) {
   .hero-layout { padding-inline:1rem; }
-  .hero-actions { grid-template-columns:1fr; }
+  .hero-actions .button { font-size:.6875rem; }
  }
  @media(min-width:1024px) {
   .hero { display:grid; }
