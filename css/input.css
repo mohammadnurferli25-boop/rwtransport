@@ -87,8 +87,8 @@
  .button-secondary { @apply border border-line bg-white hover:bg-stone-100; }
  .section-pad,.fleet { @apply py-14 md:py-20; }
  .services { @apply border-b border-line py-14 md:py-16; }
- .services-grid { @apply grid gap-8 md:grid-cols-3; }
- .services-grid > div { @apply md:col-span-3; }
+ .services-grid { @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3; }
+ .services-grid > div { @apply col-span-full; }
  .services article { @apply p-6 md:p-8; }
  .services article h3 { @apply mb-3 mt-4; }
  .services article p { @apply text-muted; }
@@ -140,7 +140,7 @@
  .breadcrumbs { @apply mb-8 flex items-center gap-2 text-xs text-muted; }
  .breadcrumbs a { @apply hover:text-ink; }
  .breadcrumbs .icon { @apply size-3; }
- .info-grid { @apply grid gap-6 md:grid-cols-3; }
+ .info-grid { @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3; }
  .info-card { @apply rounded-panel border border-line bg-white p-6 md:p-8; }
  .info-card h3 { @apply mb-3 mt-4; }
  .info-card p { @apply text-muted; }
@@ -196,7 +196,7 @@
  .detail-list .icon { @apply mt-0.5 text-ink; }
  .section-heading { @apply mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end; }
  .section-heading p { @apply max-w-xl text-muted; }
- .steps { @apply grid gap-8 md:grid-cols-3; }
+ .steps { @apply grid gap-6 md:grid-cols-2 lg:grid-cols-3; }
  .step { @apply p-6 md:p-8; }
  .step h3 { @apply mb-3 mt-4; }
  .step p { @apply text-muted; }
@@ -282,7 +282,7 @@
  .hero-actions .button-secondary:hover { background:rgb(255 255 255 / 28%); }
  @media(max-width:1023px) {
   /* Fit the copy and artwork into the viewport below the mobile navigation. */
-  .hero { display:grid; grid-template-rows:auto minmax(10rem,1fr); height:calc(100svh - 81px); }
+  .hero { display:grid; grid-template-rows:auto minmax(10rem,1fr); min-height:calc(100svh - 81px); }
   .navigation { min-height:5rem; }
   .navigation .logo img { max-height:3.5rem; width:auto; max-width:11rem; }
   .hero-layout { max-width:40rem; padding:1rem 1rem .5rem; text-align:center; }
@@ -348,6 +348,47 @@
  }
  @media(max-width:480px) { .navigation .logo img { @apply w-36; } }
  @media(max-width:380px) { .navigation .logo img { @apply w-32; } .navigation { @apply gap-2; } }
+ /* Let content grow safely at narrow widths and with larger text settings. */
+ .site-container > :not(.menu-toggle):not(.logo), .footer-grid > *, .booking-layout > * { min-width:0; }
+ .site-footer a, .contact-details a { overflow-wrap:anywhere; }
+ .breadcrumbs, .catalog-meta, .price-row { flex-wrap:wrap; }
+ .price-row strong { margin-left:auto; }
+ .button, .card-book { text-align:center; }
+ @media(max-width:639px) {
+  .site-container { padding-inline:1rem; }
+  .section-pad, .fleet, .services { padding-block:2.5rem; }
+  .page-intro { padding-block:2rem; }
+  .breadcrumbs { margin-bottom:1.5rem; }
+  .booking-form, .booking-aside, .info-card, .step, .services article { padding:1.25rem; }
+  .booking-layout { gap:1.5rem; }
+  .car-body { padding:1rem; padding-top:.75rem; }
+  .card-top { padding-inline:1rem; }
+  .currency-label { flex-wrap:wrap; }
+  .currency-label .select-control { width:auto; flex:1; min-width:9rem; }
+  .faq-list summary { font-size:1rem; gap:1rem; }
+  .faq-list details p { padding-right:0; }
+  .footer-grid { gap:2rem; }
+ }
+ @media(max-width:1100px) {
+  .menu-toggle { flex-shrink:0; }
+  .navigation .logo img { max-height:3.5rem; }
+  #navMenu { position:absolute; inset:100% 0 auto; background:var(--color-ink); padding-inline:1rem; }
+  #navMenu.show { max-height:calc(100svh - 81px); }
+ }
+ @media(min-width:600px) and (max-width:1023px) {
+  .hero-banner { height:100%; object-fit:cover; object-position:right bottom; }
+  .hero-picture::before { content:none; }
+ }
+ @media(max-width:1023px) and (max-height:500px) and (min-width:600px) {
+  .hero { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .hero-layout { padding:.75rem 1rem; text-align:left; }
+  .hero-actions, .hero-bottom { margin-top:.75rem; }
+  .hero-bottom { padding-top:.5rem; }
+  .hero h1 { font-size:1.5rem; }
+  .hero-copy { font-size:.8125rem; }
+  .hero-bottom { justify-content:flex-start; }
+  .hero-picture { mask-image:linear-gradient(to right, transparent, #000 12%); }
+ }
  @keyframes soft-enter {
   from { opacity:0; transform:translateY(-8px); }
   to { opacity:1; transform:translateY(0); }
