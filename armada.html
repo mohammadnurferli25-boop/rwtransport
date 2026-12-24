@@ -25,8 +25,8 @@
 <p class="mt-5 max-w-3xl text-muted" data-i18n="fleetGuide">Bandingkan kapasitas, layanan, dan harga harian. Ketersediaan unit serta harga akhir dikonfirmasi melalui WhatsApp.</p>
 <form id="rentalCalculator" class="booking-form mt-7 lg:grid-cols-[1.5fr_1fr_1fr]" action="booking.html" method="get" aria-labelledby="calcTitle">
  <h2 id="calcTitle" class="col-span-full" data-i18n="calculator">Kalkulator sewa</h2>
- <label class="sm:col-span-2 lg:col-span-1"><span data-i18n="vehicle">Armada</span><select id="calcVehicle" name="vehicle" required></select></label>
- <label><span data-i18n="serviceChoice">Layanan</span><select id="calcService" name="service"><option id="calcSelf" value="self" data-i18n="self">Lepas kunci</option><option value="driver" data-i18n="driver">Dengan driver</option></select></label>
+ <label class="sm:col-span-2 lg:col-span-1"><span data-i18n="vehicle">Armada</span><span class="select-control"><select id="calcVehicle" name="vehicle" required></select><svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></label>
+ <label><span data-i18n="serviceChoice">Layanan</span><span class="select-control"><select id="calcService" name="service"><option id="calcSelf" value="self" data-i18n="self">Lepas kunci</option><option value="driver" data-i18n="driver">Dengan driver</option></select><svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></label>
  <label><span data-i18n="rentalDays">Lama sewa (hari)</span><input id="calcDays" name="days" type="number" min="1" max="365" step="1" value="1" required></label>
  <div class="col-span-full flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
   <div><span class="text-sm text-muted" data-i18n="estimate">Estimasi total</span>

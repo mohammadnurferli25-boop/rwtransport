@@ -63,9 +63,15 @@
   text-overflow:ellipsis;
  }
  .select-with-icon select { @apply pl-10; }
- .select-control .icon { @apply pointer-events-none absolute inset-y-0 z-10 my-auto block size-4; }
- .select-leading { @apply left-3; }
- .select-chevron { @apply right-4; }
+ .select-control .icon {
+  @apply pointer-events-none absolute top-1/2 z-10 block;
+  width:1.125rem;
+  height:1.125rem;
+  transform:translateY(-50%);
+ }
+ .select-leading { left:.875rem; }
+ .select-control .select-chevron { right:.875rem; stroke-width:2.25; }
+ .booking-form input { @apply h-12 py-0; }
  .booking-form .select-control { @apply w-full; }
  .booking-form .select-chevron { @apply text-muted; }
  .language { @apply inline-flex shrink-0 items-center; }
@@ -377,7 +383,7 @@
   .car-body { padding:1rem; padding-top:.75rem; }
   .card-top { padding-inline:1rem; }
   .currency-label { flex-wrap:wrap; }
-  .currency-label .select-control { width:auto; flex:1; min-width:9rem; }
+  .currency-label .select-control { width:auto; flex:1; min-width:min(11rem,100%); }
   .faq-list summary { font-size:1rem; gap:1rem; }
   .faq-list details p { padding-right:0; }
   .footer-grid { gap:2rem; }

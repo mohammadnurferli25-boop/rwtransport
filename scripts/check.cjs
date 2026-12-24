@@ -3,6 +3,9 @@ const source=fs.readFileSync('js/script.js','utf8');
 const pages=fs.readdirSync('.').filter(x=>x.endsWith('.html'));
 for(const page of pages){
  const html=fs.readFileSync(page,'utf8');
+ for(const match of html.matchAll(/<select\b[^>]*>.*?<\/select>/gs)){
+  assert(html.slice(match.index+match[0].length).trimStart().startsWith('<svg class="icon select-chevron"'),page+' missing dropdown icon');
+ }
  const nodes={};
  for(const match of html.matchAll(/id="([^"]+)"/g)) {assert(!nodes['#'+match[1]],`Duplicate ID ${page}: ${match[1]}`);nodes['#'+match[1]]=element();}
  function element(){return {value:'',textContent:'',innerHTML:'',listeners:{},addEventListener(e,f){this.listeners[e]=f},setAttribute(){},focus(){},reportValidity(){return true},classList:{toggle(){return true},remove(){}},querySelector(){return element()}}}
@@ -57,6 +60,12 @@ for(const page of pages){
   assert(fs.existsSync(target),`${page}: missing ${target}`);
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
+ if(page==='index.html'){
+  const photos=html.match(/testimoni-\d{2}\.jpg/g)||[];
+  assert.equal(photos.length,4);
+  assert.equal(new Set(photos).size,4);
+  assert(photos.every(photo=>/^testimoni-0[1-8]\.jpg$/.test(photo)));
+ }
  if(page==='testimoni.html'){
   const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.jpg/g)||[];
   assert.equal(photos.length,28);
