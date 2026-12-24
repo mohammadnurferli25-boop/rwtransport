@@ -79,7 +79,7 @@
  .language .select-control { @apply w-28; }
  .language select { @apply border-white/20 bg-ink text-white hover:border-white/40 focus-visible:outline-mint; }
  .language .icon { @apply text-white/70; }
- #menuClose { display:none; }
+ .drawer-head,.menu-shade,.nav-icon { display:none; }
  .menu-toggle { @apply hidden min-h-11 min-w-11 items-center justify-center rounded-control border border-white/20; }
  .eyebrow { @apply mb-4 text-xs font-semibold uppercase leading-5 tracking-widest text-muted; }
  .hero {
@@ -359,23 +359,40 @@
   .hero-banner { width:100%; height:auto; aspect-ratio:16 / 9; object-fit:contain; }
  }
  @media(max-width:1100px) {
-  .navigation { @apply min-h-20 flex-wrap gap-3 py-3; }
-  .menu-toggle { @apply order-first inline-flex shrink-0; }
-  #navMenu {
-   @apply absolute left-0 top-full hidden w-1/2 overflow-y-auto overscroll-contain border-t border-white/10 bg-ink px-4 text-left shadow-xl;
-   height:calc(100vh - 100%);
-   height:calc(100dvh - 100%);
-   padding-bottom:calc(1rem + env(safe-area-inset-bottom));
+  .navigation { @apply min-h-20 gap-2; }
+  .navigation .logo { width:min(10rem,65%); }
+  .menu-toggle {
+   @apply inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white;
   }
-  #navMenu.show { display:block; }
-  #menuClose { @apply sticky top-0 z-20 flex min-h-12 w-full items-center justify-between border-b border-white/15 bg-ink text-white hover:text-mint; }
-  .nav-links { @apply flex-col items-stretch gap-0; }
-  #navMenu a { @apply min-h-12 justify-start whitespace-normal text-left; }
-  #navMenu .language { @apply mt-3 flex flex-col items-start gap-2 border-t border-white/10 pt-4; }
-  #navMenu .language-caption { @apply not-sr-only text-sm font-medium text-white/70; }
-  #navMenu .select-control { @apply w-full max-w-40; }
+  .menu-toggle .icon { width:1.375rem; height:1.375rem; }
+  .nav-icon { @apply block size-5 shrink-0; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  body:has(#navMenu.show) { overflow:hidden; }
+  .menu-shade:has(+ #navMenu.show) {
+   @apply fixed inset-0 block bg-black/45;
+   backdrop-filter:blur(3px);
+  }
+  #navMenu {
+   @apply fixed right-0 top-0 z-10 hidden w-1/2 flex-col items-stretch justify-start gap-0 overflow-y-auto overscroll-contain text-left shadow-2xl;
+   height:100vh;
+   height:100dvh;
+   padding:env(safe-area-inset-top) clamp(.5rem,2.6vw,1rem) env(safe-area-inset-bottom);
+   background:linear-gradient(165deg,#073d3e,#08292b 50%,#071e21);
+   border-radius:1.25rem 0 0 1.25rem;
+  }
+  #navMenu.show { display:flex; }
+  .drawer-head { @apply sticky top-0 z-20 flex min-h-16 shrink-0 items-center justify-between border-b border-white/15 pl-2 text-lg; background:#073b3c; }
+  #menuClose { @apply flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10; }
+  #menuClose:focus-visible,#navMenu a:focus-visible { outline-color:var(--color-mint); outline-offset:1px; }
+  #menuClose .icon { @apply size-6; }
+  .nav-links { @apply flex-none flex-col items-stretch gap-1 py-4; }
+  #navMenu a { @apply min-h-12 justify-start gap-2 rounded-xl px-2 text-left whitespace-normal text-white/90 hover:bg-white/10; }
+  #navMenu .nav-icon { @apply text-mint; }
+  #navMenu a[aria-current="page"] { @apply bg-mint font-semibold text-ink; }
+  #navMenu a[aria-current="page"] .nav-icon { color:inherit; }
+  #navMenu .language { @apply mt-auto flex shrink-0 flex-col items-start gap-2 border-t border-white/15 px-1 pt-4 pb-5; }
+  #navMenu .language-caption { @apply not-sr-only pl-1 text-xs font-medium text-white/75; }
+  #navMenu .select-control { @apply w-full; }
  }
- @media(max-width:380px) { .navigation .logo { @apply w-40; } .navigation { @apply gap-2; } }
  /* Let content grow safely at narrow widths and with larger text settings. */
  .site-container > :not(.menu-toggle):not(.logo), .footer-grid > *, .booking-layout > * { min-width:0; }
  .site-footer a, .contact-details a { overflow-wrap:anywhere; }
@@ -426,7 +443,8 @@
   .button .icon,.card-book .fleet-icon,.faq-list summary .icon { transition:transform 250ms cubic-bezier(.22,1,.36,1); }
   .gallery-card img { transition:transform 500ms cubic-bezier(.22,1,.36,1); }
   .faq-list details[open] p { animation:soft-enter 280ms ease both; }
-  @media(max-width:1100px) { #navMenu.show { animation:soft-enter 250ms ease both; } }
+  @keyframes drawer-enter { from { transform:translateX(100%); } }
+  @media(max-width:1100px) { #navMenu.show { animation:drawer-enter 220ms ease-out; } }
   @media(hover:hover) and (pointer:fine) {
    .button:hover,.card-book:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgb(23 25 24 / 12%); }
    .button:hover .icon,.card-book:hover .fleet-icon { transform:translateX(3px); }

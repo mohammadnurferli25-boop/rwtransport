@@ -531,6 +531,7 @@ function closeMenu(){
  $('#navMenu').classList.remove('show');
  $('#menuToggle').setAttribute('aria-expanded','false');
 }
+window.matchMedia?.('(max-width:1100px)').addEventListener('change',closeMenu);
 document.addEventListener('click',event=>{
  if(!$('#navMenu').classList.contains('show') || event.target.closest('#menuToggle')) return;
  if(!event.target.closest('#navMenu') || event.target.closest('a')) closeMenu();
@@ -569,7 +570,18 @@ if (bookingForm) {
 }
 
 document.addEventListener('keydown', event => {
- if (event.key === 'Escape' && $('#navMenu').classList.contains('show')) {
+ if (!$('#navMenu').classList.contains('show')) return;
+ if (event.key === 'Tab') {
+  const first=$('#menuClose'),last=$('#language');
+  if(event.shiftKey && document.activeElement===first){
+   event.preventDefault();
+   last.focus();
+  }else if(!event.shiftKey && document.activeElement===last){
+   event.preventDefault();
+   first.focus();
+  }
+ }
+ if (event.key === 'Escape') {
   closeMenu();
   $('#menuToggle').focus();
  }
