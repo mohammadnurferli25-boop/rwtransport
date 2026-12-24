@@ -71,7 +71,7 @@ visual browser testing.
 `kontak.html` now includes the same WhatsApp booking form and validation as
 `booking.html`. Both use the shared handler in `js/script.js`.
 
-The gallery in `testimoni.html` displays 21 customer and vehicle photos in 3:4 frames. Store only copies with faces and ID cards permanently blurred in `assets/images/testimonials/`. Keep originals outside the site.
+The gallery in `testimoni.html` displays 28 customer and vehicle photos in 3:4 frames. Store only copies with faces and ID cards permanently blurred in `assets/images/testimonials/`. Keep originals outside the site.
 
 ## Shared glass surfaces and scrolling
 

@@ -37,7 +37,7 @@ for(const page of pages){
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
  if(page==='testimoni.html'){
   const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.jpg/g)||[];
-  assert.equal(photos.length,21);
+  assert.equal(photos.length,28);
   assert.equal(new Set(photos).size,photos.length);
   assert(!html.includes('placeholder.svg'));
  }
