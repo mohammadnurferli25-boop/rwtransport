@@ -514,7 +514,14 @@ $('#filters')?.addEventListener('click',event=>{const button=event.target.closes
 });
 $('#contactButton')?.addEventListener('click',()=>contact());
 $('#menuToggle').addEventListener('click',()=>{const open=$('#navMenu').classList.toggle('show');$('#menuToggle').setAttribute('aria-expanded',String(open));});
-$('#navMenu').addEventListener('click',event=>{if(event.target.closest('a')){$('#navMenu').classList.remove('show');$('#menuToggle').setAttribute('aria-expanded','false');}});
+function closeMenu(){
+ $('#navMenu').classList.remove('show');
+ $('#menuToggle').setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',event=>{
+ if(!$('#navMenu').classList.contains('show') || event.target.closest('#menuToggle')) return;
+ if(!event.target.closest('#navMenu') || event.target.closest('a')) closeMenu();
+});
 $('#year').textContent=new Date().getFullYear();
 render();
 
@@ -550,8 +557,7 @@ if (bookingForm) {
 
 document.addEventListener('keydown', event => {
  if (event.key === 'Escape' && $('#navMenu').classList.contains('show')) {
-  $('#navMenu').classList.remove('show');
-  $('#menuToggle').setAttribute('aria-expanded', 'false');
+  closeMenu();
   $('#menuToggle').focus();
  }
 });
