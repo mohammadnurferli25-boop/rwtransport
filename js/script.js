@@ -480,6 +480,7 @@ function render(){
  document.querySelector('meta[name="description"]').content=language==='id'?'Rental mobil RW Transport: 20 pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.':'RW Transport car rental: 20 vehicle options, self-drive and driver packages including fuel, parking, and mineral water.';
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
  $('#language').value=language;
+ for(const code of ['id','en']) $('#lang-'+code).setAttribute('aria-pressed',String(language===code));
  $('#menuToggle').setAttribute('aria-label', language === 'id' ? 'Buka atau tutup menu' : 'Toggle navigation');
  if ($('#contactStatus')) $('#contactStatus').textContent=validContact()?'':t('noContact');
  if ($('#currency')) $('#currency').value=currency;
@@ -508,7 +509,14 @@ function contact(car){
  const message=language==='id'?`Halo RW Transport, saya ingin menanyakan rental${details}. Mohon informasi ketersediaan dan harga akhir. Tanggal: ... Jumlah hari: ...`:`Hello RW Transport, I would like to enquire about renting${details}. Please confirm availability and the final price. Date: ... Number of days: ...`;
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
 }
-$('#language').addEventListener('change',event=>{language=event.target.value;try{localStorage.setItem('rw-language',language);}catch{}render();});
+function setLanguage(code){
+ if(language===code) return;
+ language=code;
+ try{localStorage.setItem('rw-language',language);}catch{}
+ render();
+}
+$('#language').addEventListener('change',event=>setLanguage(event.target.value));
+for(const code of ['id','en']) $('#lang-'+code).addEventListener('click',()=>setLanguage(code));
 $('#currency')?.addEventListener('change',event=>{currency=event.target.value;try{localStorage.setItem('rw-currency',currency);}catch{}render();});
 $('#filters')?.addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(button){category=button.dataset.filter;fleetExpanded=false;render();$('#filters').querySelector(`[data-filter="${category}"]`).focus();}});
 ['#fleetGrid','#featuredGrid'].forEach(selector=>{
@@ -572,7 +580,7 @@ if (bookingForm) {
 document.addEventListener('keydown', event => {
  if (!$('#navMenu').classList.contains('show')) return;
  if (event.key === 'Tab') {
-  const first=$('#menuClose'),last=$('#language');
+  const first=$('#menuClose'),last=$('#lang-en');
   if(event.shiftKey && document.activeElement===first){
    event.preventDefault();
    last.focus();

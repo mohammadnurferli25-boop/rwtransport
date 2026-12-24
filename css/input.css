@@ -74,6 +74,7 @@
  .booking-form input { @apply h-12 py-0; }
  .booking-form .select-control { @apply w-full; }
  .booking-form .select-chevron { @apply text-muted; }
+ .mobile-language { display:none; }
  .language { @apply inline-flex shrink-0 items-center; }
  .language-caption { @apply sr-only; }
  .language .select-control { @apply w-28; }
@@ -389,9 +390,11 @@
   #navMenu .nav-icon { @apply text-mint; }
   #navMenu a[aria-current="page"] { @apply bg-mint font-semibold text-ink; }
   #navMenu a[aria-current="page"] .nav-icon { color:inherit; }
-  #navMenu .language { @apply mt-auto flex shrink-0 flex-col items-start gap-2 border-t border-white/15 px-1 pt-4 pb-5; }
-  #navMenu .language-caption { @apply not-sr-only pl-1 text-xs font-medium text-white/75; }
-  #navMenu .select-control { @apply w-full; }
+  #navMenu .language { display:none; }
+  .mobile-language { @apply mt-auto flex shrink-0 items-center gap-2 border-t border-white/15 px-2 py-4 text-mint; }
+  .language-options { @apply flex min-w-0 max-w-28 flex-1 rounded-full bg-white/10 p-0.5; }
+  .language-options button { @apply h-8 min-w-0 flex-1 rounded-full text-xs font-semibold text-white/80 focus-visible:outline-mint; }
+  .language-options button[aria-pressed="true"] { @apply bg-mint text-ink; }
  }
  /* Let content grow safely at narrow widths and with larger text settings. */
  .site-container > :not(.menu-toggle):not(.logo), .footer-grid > *, .booking-layout > * { min-width:0; }
