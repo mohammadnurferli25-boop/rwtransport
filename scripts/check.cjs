@@ -35,7 +35,12 @@ for(const page of pages){
   assert(fs.existsSync(target),`${page}: missing ${target}`);
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
- if(page==='testimoni.html') assert.equal((html.match(/class="gallery-card glass-panel"/g)||[]).length,10);
+ if(page==='testimoni.html'){
+  const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.jpg/g)||[];
+  assert.equal(photos.length,21);
+  assert.equal(new Set(photos).size,photos.length);
+  assert(!html.includes('placeholder.svg'));
+ }
  assert(!html.includes('hero-art'), 'Removed hero decoration');
  assert(html.includes('css/style.css'));
  assert(!/castellotravel|6588564049|Paragon Hill/i.test(html));

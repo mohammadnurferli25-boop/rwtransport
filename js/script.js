@@ -124,7 +124,7 @@ const COPY = {
     "testimonialsTitle": "Pengalaman pelanggan.",
     "testimonialsIntro": "Pengalaman pelanggan bersama RW Transport.",
     "reviewPending": "Setiap perjalanan punya cerita.",
-    "reviewText": "Testimoni pelanggan akan ditampilkan setelah mendapat izin dari pelanggan. Sudah bepergian bersama kami? Bagikan pengalaman Anda kepada tim RW Transport.",
+    "reviewText": "Sudah bepergian bersama kami? Bagikan pengalaman Anda kepada tim RW Transport.",
     "shareReview": "Bagikan pengalaman",
     "privacyTitle": "Privasi & layanan.",
     "privacyIntro": "Informasi penggunaan website dan proses layanan RW Transport.",
@@ -294,7 +294,7 @@ const COPY = {
     "testimonialsTitle": "Customer experiences.",
     "testimonialsIntro": "Customer experiences with RW Transport.",
     "reviewPending": "Every journey has a story.",
-    "reviewText": "Customer testimonials will be published with customer permission. Have you travelled with us? Share your experience with the RW Transport team.",
+    "reviewText": "Have you travelled with us? Share your experience with the RW Transport team.",
     "shareReview": "Share your experience",
     "privacyTitle": "Privacy & services.",
     "privacyIntro": "Information about this website and RW Transport services.",
@@ -370,8 +370,8 @@ const COPY = {
     "faqNewA2": "Select the transfer service on the booking form. Share your arrival schedule, pickup point, passenger count, and luggage when contacting our team."
   }
 };
-Object.assign(COPY.id, {"galleryTitle": "Galeri testimoni", "galleryIntro": "Cerita perjalanan pelanggan RW Transport, dalam foto.", "gallerySoon": "Foto segera hadir"});
-Object.assign(COPY.en, {"galleryTitle": "Testimonial gallery", "galleryIntro": "RW Transport customer journeys, in photos.", "gallerySoon": "Photo coming soon"});
+Object.assign(COPY.id, {"galleryTitle": "Galeri testimoni", "galleryIntro": "Cerita perjalanan pelanggan RW Transport, dalam foto."});
+Object.assign(COPY.en, {"galleryTitle": "Testimonial gallery", "galleryIntro": "RW Transport customer journeys, in photos."});
 Object.assign(COPY.id, {packageIncludes:'Paket driver termasuk',includedDriver:'Driver',includedFuel:'BBM',includedParking:'Parkir',includedWater:'Air mineral'});
 Object.assign(COPY.en, {packageIncludes:'Driver package includes',includedDriver:'Driver',includedFuel:'Fuel',includedParking:'Parking',includedWater:'Mineral water'});
 let language='id',currency='IDR',category='all';

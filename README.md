@@ -9,7 +9,7 @@ Static rental catalogue built with HTML, Tailwind CSS, and vanilla JavaScript. O
 - `tentang.html`: company introduction and services.
 - `kontak.html`: official phone, WhatsApp, address, and map link.
 - `booking.html`: vehicle, service, date, and duration form that composes a WhatsApp message.
-- `testimoni.html`: invitation to share feedback; no fabricated testimonials.
+- `testimoni.html`: customer photo gallery and invitation to share feedback.
 - `faq.html`: booking, payment, down payment, and deposit FAQs.
 - `privasi.html`: website storage, WhatsApp handoff, and service information.
 
@@ -39,7 +39,7 @@ Fleet artwork is stored in `assets/images/fleet/` and explicitly matched to each
 
 ## Revision content
 
-Company profile, experience claims, address, and FAQ follow the supplied business copy. Testimonials remain empty until real customer feedback and publication permission are supplied. No example-company contact details, unconfirmed email address, or opening hours are published. The booking form opens WhatsApp; availability and payment are confirmed by the admin.
+Company profile, experience claims, address, and FAQ follow the supplied business copy. No example-company contact details, unconfirmed email address, or opening hours are published. The booking form opens WhatsApp; availability and payment are confirmed by the admin.
 
 ## Design and build
 
@@ -71,20 +71,7 @@ visual browser testing.
 `kontak.html` now includes the same WhatsApp booking form and validation as
 `booking.html`. Both use the shared handler in `js/script.js`.
 
-The testimonial gallery contains **10 empty image slots** in `testimoni.html`.
-To add a photo:
-
-1. Place it in `assets/images/testimonials/`, e.g. `testimoni-01.jpg`.
-2. Find the corresponding `<!-- SLOT 01 -->` comment in `testimoni.html`.
-3. Replace that image's `src="assets/images/testimonials/placeholder.svg"` with
-   `src="assets/images/testimonials/testimoni-01.jpg"` and add a descriptive `alt`.
-4. Replace its “Foto segera hadir” caption and remove `data-i18n="gallerySoon"`
-   from that caption so language switching does not overwrite your custom text.
-
-Repeat for slots 02–10. The gallery uses a 3:4 frame with `object-fit: contain`,
-so customer screenshots remain fully visible. The supplied SVG is a neutral empty
-placeholder, not a customer photo. Contact panels and gallery frames use the shared
-`glass-panel` style with blur, translucent backgrounds, and an opaque fallback.
+The gallery in `testimoni.html` displays 21 customer and vehicle photos in 3:4 frames. Store only copies with faces and ID cards permanently blurred in `assets/images/testimonials/`. Keep originals outside the site.
 
 ## Shared glass surfaces and scrolling
 
