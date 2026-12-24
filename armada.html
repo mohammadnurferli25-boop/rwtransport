@@ -22,7 +22,21 @@
 <main id="main-content">
 
 <section id="fleet" class="fleet site-container"><div class="section-top"><div><p class="eyebrow" data-i18n="collection">PILIHAN ARMADA</p><h1 class="page-title" data-i18n="fleetTitle">Pilihan armada &amp; harga sewa.</h1></div><label class="currency-label"><span data-i18n="currency">Mata uang</span><span class="select-control select-with-icon"><svg class="icon select-leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg><select id="currency"><option value="IDR">IDR · Rp</option><option value="SGD">SGD · S$</option><option value="MYR">MYR · RM</option></select><svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></label></div>
-<p class="mt-5 max-w-3xl text-muted" data-i18n="fleetGuide">Bandingkan kapasitas, layanan, dan harga harian. Ketersediaan unit serta harga akhir dikonfirmasi melalui WhatsApp.</p><div id="filters" class="filters" role="group" aria-label="Kategori armada"></div>
+<p class="mt-5 max-w-3xl text-muted" data-i18n="fleetGuide">Bandingkan kapasitas, layanan, dan harga harian. Ketersediaan unit serta harga akhir dikonfirmasi melalui WhatsApp.</p>
+<form id="rentalCalculator" class="booking-form mt-7 lg:grid-cols-[1.5fr_1fr_1fr]" action="booking.html" method="get" aria-labelledby="calcTitle">
+ <h2 id="calcTitle" class="col-span-full" data-i18n="calculator">Kalkulator sewa</h2>
+ <label class="sm:col-span-2 lg:col-span-1"><span data-i18n="vehicle">Armada</span><select id="calcVehicle" name="vehicle" required></select></label>
+ <label><span data-i18n="serviceChoice">Layanan</span><select id="calcService" name="service"><option id="calcSelf" value="self" data-i18n="self">Lepas kunci</option><option value="driver" data-i18n="driver">Dengan driver</option></select></label>
+ <label><span data-i18n="rentalDays">Lama sewa (hari)</span><input id="calcDays" name="days" type="number" min="1" max="365" step="1" value="1" required></label>
+ <div class="col-span-full flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+  <div><span class="text-sm text-muted" data-i18n="estimate">Estimasi total</span>
+   <output class="block text-2xl font-bold text-brand" id="calcTotal" for="calcVehicle calcService calcDays"></output>
+   <p class="text-sm text-muted" id="calcDetail"></p>
+  </div>
+  <button class="button" type="submit" data-i18n="continueBooking">Lanjut ke pemesanan</button>
+ </div>
+</form>
+<div id="filters" class="filters" role="group" aria-label="Kategori armada"></div>
 <div class="catalog-meta"><p id="resultCount" role="status"></p><span data-i18n="daily">Harga per hari</span></div>
 <div class="inclusion"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><p data-i18n="included">Semua paket dengan driver termasuk parkir, BBM, dan air mineral.</p></div>
 <p class="note" data-i18n="seatNote">Jumlah baris mengikuti konfigurasi umum model; susunan kursi unit aktual perlu dikonfirmasi. Semua armada matic, kecuali Hiace dan bus (manual).</p>

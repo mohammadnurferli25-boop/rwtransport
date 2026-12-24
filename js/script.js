@@ -374,6 +374,8 @@ Object.assign(COPY.id, {"galleryTitle": "Galeri testimoni", "galleryIntro": "Cer
 Object.assign(COPY.en, {"galleryTitle": "Testimonial gallery", "galleryIntro": "RW Transport customer journeys, in photos."});
 Object.assign(COPY.id, {packageIncludes:'Paket driver termasuk',includedDriver:'Driver',includedFuel:'BBM',includedParking:'Parkir',includedWater:'Air mineral'});
 Object.assign(COPY.en, {packageIncludes:'Driver package includes',includedDriver:'Driver',includedFuel:'Fuel',includedParking:'Parking',includedWater:'Mineral water'});
+Object.assign(COPY.id,{calculator:'Kalkulator sewa',estimate:'Estimasi total',continueBooking:'Lanjut ke pemesanan',invalidDays:'Masukkan 1–365 hari dalam bilangan bulat.',day:'hari',days:'hari'});
+Object.assign(COPY.en,{calculator:'Rental calculator',estimate:'Estimated total',continueBooking:'Continue to booking',invalidDays:'Enter a whole number from 1 to 365.',day:'day',days:'days'});
 let language='id',currency='IDR',category='all';
 try { language=localStorage.getItem('rw-language')==='en'?'en':'id'; const saved=localStorage.getItem('rw-currency'); if(Object.hasOwn(EXCHANGE_RATES,saved)) currency=saved; } catch {}
 const $=selector=>document.querySelector(selector);
@@ -417,6 +419,25 @@ function renderCar(car) {
   </div>
  </article>`;
 }
+function validDays(days){return Number.isInteger(days) && days>=1 && days<=365;}
+function updateCalculator(){
+ const car=FLEET.find(item=>item.id===Number($('#calcVehicle').value));
+ const service=$('#calcService');
+ $('#calcSelf').disabled=car.self===false;
+ if(car.self===false) service.value='driver';
+ const rate=car[service.value];
+ const days=Number($('#calcDays').value);
+ const valid=validDays(days);
+ $('#calcTotal').textContent=valid ? money(typeof rate==='number' ? rate*days : rate) : '—';
+ $('#calcDetail').textContent=!valid ? t('invalidDays') : typeof rate==='number'
+  ? `${money(rate)} × ${days} ${t(days===1?'day':'days')}` : '';
+}
+const calculator=$('#rentalCalculator');
+if(calculator){
+ $('#calcVehicle').innerHTML=FLEET.map(car=>`<option value="${car.id}">${car.name}</option>`).join('');
+ $('#calcVehicle').value='9';
+ calculator.addEventListener('input',updateCalculator);
+}
 function render(){
  document.documentElement.lang=language;
  document.title=`${t(document.body.dataset.page || 'home')} | RW Transport`;
@@ -426,6 +447,7 @@ function render(){
  $('#menuToggle').setAttribute('aria-label', language === 'id' ? 'Buka atau tutup menu' : 'Toggle navigation');
  if ($('#contactStatus')) $('#contactStatus').textContent=validContact()?'':t('noContact');
  if ($('#currency')) $('#currency').value=currency;
+ if (calculator) updateCalculator();
  if ($('#rateNote')) $('#rateNote').textContent=t('rate');
  if ($('#featuredGrid')) {
   const featuredIds=[1,2,6,9,13,11];
@@ -466,6 +488,8 @@ render();
 const bookingForm = $('#bookingForm');
 if (bookingForm) {
  const params = new URLSearchParams(location.search);
+ const days=Number(params.get('days'));
+ if(validDays(days)) $('#bookingDays').value=String(days);
  $('#bookingVehicle').innerHTML = FLEET.map(car => `<option value="${car.id}">${car.name}</option>`).join('');
  if (FLEET.some(car => String(car.id) === params.get('vehicle'))) $('#bookingVehicle').value = params.get('vehicle');
  if (['self','driver','transfer'].includes(params.get('service'))) $('#bookingService').value = params.get('service');

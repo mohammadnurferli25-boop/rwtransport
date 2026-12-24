@@ -10,19 +10,41 @@ for(const page of pages){
  const doc={addEventListener(){},body:{dataset:{page:html.match(/data-page="([^"]+)"/)[1]}},documentElement:{},querySelector(s){if(s.startsWith('meta'))return element();if(s.includes('option'))return element();return nodes[s]||null},querySelectorAll(){return trans}};
  let opened='';const ctx={document:doc,localStorage:{getItem(){return null},setItem(){}},Intl,Date,URLSearchParams,location:{search:'?vehicle=1'},window:{open(url){opened=url}}};
  if(nodes['#bookingService']){nodes['#bookingService'].value='self';nodes['#bookingVehicle'].value='1';}
+ if(nodes['#rentalCalculator']){
+  nodes['#calcService'].value='self';
+  nodes['#calcDays'].value='1';
+ }
+ ctx.location.search='?vehicle=1&service=self&days=4';
  vm.runInNewContext(source,ctx);
+ if(page==='armada.html')assert.equal(nodes['#calcTotal'].textContent,'Rp300.000');
  for(const lang of ['id','en']){
   nodes['#language'].listeners.change({target:{value:lang}});
   for(const el of trans)assert.equal(typeof el.textContent,'string',`${page} missing ${lang}: ${el.dataset.i18n}`);
   assert(!doc.title.includes('undefined'));
  }
  if(page==='armada.html'){
+  const recalc=nodes['#rentalCalculator'].listeners.input;
+  const total=nodes['#calcTotal'];
+  nodes['#calcDays'].value='3';recalc();
+  assert.equal(total.textContent,'Rp900,000');
+  nodes['#calcService'].value='driver';recalc();
+  assert.equal(total.textContent,'Rp2,100,000');
+  nodes['#calcService'].value='self';nodes['#calcVehicle'].value='1';recalc();
+  assert.equal(nodes['#calcService'].value,'driver');
+  assert.equal(total.textContent,'Contact us');
+  nodes['#calcVehicle'].value='9';
+  for(const days of ['','0','1.5','366']){
+   nodes['#calcDays'].value=days;recalc();assert.equal(total.textContent,'—');
+  }
+  nodes['#calcDays'].value='3';recalc();
   assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,20);
   nodes['#filters'].listeners.click({target:{closest(){return {dataset:{filter:'vip'}}}}});
   assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,2);
   nodes['#currency'].listeners.change({target:{value:'SGD'}});assert(nodes['#fleetGrid'].innerHTML.includes('S$'));
+  assert.equal(total.textContent,'S$'+(2100000/14223).toFixed(2));
  }
  if(page==='booking.html'||page==='kontak.html'){
+  assert.equal(nodes['#bookingDays'].value,'4');
   assert.equal(nodes['#bookingService'].value,'driver','Alphard cannot be self-drive');
   nodes['#bookingPickup'].value='Bandara Hang Nadim & terminal';nodes['#bookingDate'].value='2026-12-20';nodes['#bookingDays'].value='3';
   nodes['#bookingForm'].listeners.submit({preventDefault(){}});
