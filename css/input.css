@@ -458,3 +458,475 @@
  }
  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 }
+
+/* =========================================================
+   MOBILE RESPONSIVE REFINEMENT
+   Desktop styles remain unchanged (all rules are mobile-only).
+   ========================================================= */
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .site-container {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  /* Header and navigation */
+  .navigation {
+    min-height: 4.25rem;
+    gap: .75rem;
+  }
+
+  .navigation .logo {
+    width: min(9.5rem, calc(100% - 4rem));
+  }
+
+  .menu-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  #navMenu {
+    width: min(88vw, 22rem);
+    padding-inline: 1rem;
+    border-radius: 1.1rem 0 0 1.1rem;
+  }
+
+  .drawer-head {
+    min-height: 4rem;
+    padding-inline: .25rem;
+  }
+
+  .nav-links {
+    gap: .35rem;
+    padding-block: .85rem;
+  }
+
+  #navMenu a {
+    min-height: 2.9rem;
+    padding-inline: .8rem;
+    font-size: .9rem;
+  }
+
+  .mobile-language {
+    padding: 1rem .25rem;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: min(48rem, calc(100svh - 4.25rem));
+  }
+
+  .hero-layout {
+    width: 100%;
+    padding: 1.5rem 1rem .75rem;
+  }
+
+  .hero .eyebrow {
+    letter-spacing: .16em;
+    margin-bottom: .65rem;
+  }
+
+  .hero h1 {
+    max-width: 22ch;
+    margin-inline: auto;
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+    line-height: 1.13;
+    text-wrap: balance;
+  }
+
+  .hero-copy {
+    max-width: 34rem;
+    margin: .85rem auto 0;
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 27rem;
+    margin: 1.1rem auto 0;
+    gap: .6rem;
+  }
+
+  .hero-actions .button {
+    min-height: 2.9rem;
+    padding: .65rem .55rem;
+    font-size: .78rem;
+    line-height: 1.35;
+  }
+
+  .hero-bottom {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+    padding-top: .8rem;
+    gap: .5rem .9rem;
+    font-size: .7rem;
+  }
+
+  .hero-picture {
+    width: 100%;
+  }
+
+  /* Section spacing and headings */
+  .section-pad,
+  .fleet,
+  .services {
+    padding-block: 2.75rem;
+  }
+
+  .page-intro {
+    padding-block: 2.25rem;
+  }
+
+  .section-top,
+  .section-heading {
+    gap: 1rem;
+  }
+
+  .section-top h1,
+  .section-top h2,
+  .section-heading h2,
+  .page-intro h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .eyebrow {
+    margin-bottom: .65rem;
+  }
+
+  /* Service and information cards */
+  .services-grid,
+  .info-grid,
+  .steps,
+  .contact-grid,
+  .contact-details {
+    gap: 1rem;
+  }
+
+  .services article,
+  .info-card,
+  .step {
+    padding: 1.2rem;
+  }
+
+  .services article h3,
+  .info-card h3,
+  .step h3 {
+    margin-top: .85rem;
+    margin-bottom: .55rem;
+    font-size: 1.05rem;
+  }
+
+  .services article p,
+  .info-card p,
+  .step p {
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  /* Fleet cards */
+  .filters {
+    margin-block: 1.25rem;
+    gap: .5rem;
+  }
+
+  .filter-btn {
+    min-height: 2.65rem;
+    padding: .55rem .8rem;
+    font-size: .8rem;
+  }
+
+  .catalog-meta {
+    align-items: flex-start;
+    gap: .5rem;
+    font-size: .8rem;
+  }
+
+  .fleet-grid {
+    margin-top: 1.25rem;
+    gap: 1rem;
+  }
+
+  .car-card {
+    width: 100%;
+    border-radius: 1rem;
+  }
+
+  .fleet-image {
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+  }
+
+  .card-top {
+    padding: .9rem 1rem .35rem;
+  }
+
+  .car-body {
+    padding: .65rem 1rem 1rem;
+  }
+
+  .car-body h3 {
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .description {
+    min-height: 0;
+    margin-bottom: 1rem;
+    font-size: .83rem;
+    line-height: 1.5;
+  }
+
+  .specs {
+    gap: .65rem 1rem;
+    padding-bottom: .9rem;
+    font-size: .8rem;
+  }
+
+  .price-row {
+    align-items: flex-start;
+    gap: .35rem .75rem;
+    font-size: .82rem;
+  }
+
+  .price-row strong {
+    font-size: 1rem;
+  }
+
+  .card-inclusions {
+    padding: .85rem;
+  }
+
+  .card-inclusions ul {
+    column-gap: .6rem;
+    row-gap: .55rem;
+  }
+
+  .card-inclusions li {
+    align-items: flex-start;
+    font-size: .72rem;
+    line-height: 1.4;
+  }
+
+  .card-action {
+    padding-top: 1rem;
+  }
+
+  .card-book {
+    min-height: 2.9rem;
+  }
+
+  /* Booking and contact forms */
+  .booking-layout,
+  .contact-booking-layout {
+    gap: 1.25rem;
+  }
+
+  .booking-form {
+    gap: 1rem;
+    padding: 1.15rem;
+  }
+
+  .booking-form h2,
+  .booking-aside h2,
+  .contact-details h2,
+  .contact-grid h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .booking-form label {
+    font-size: .85rem;
+  }
+
+  .booking-form input,
+  .booking-form select,
+  main input,
+  main select {
+    min-height: 2.9rem;
+    font-size: 16px;
+  }
+
+  .booking-form .full-width,
+  .booking-form button,
+  .booking-layout .button,
+  .contact-booking-layout .button {
+    width: 100%;
+  }
+
+  .booking-aside {
+    padding: 1.15rem;
+  }
+
+  .detail-list li {
+    font-size: .85rem;
+    line-height: 1.5;
+  }
+
+  .currency-label {
+    width: 100%;
+    align-items: flex-start;
+    gap: .55rem;
+  }
+
+  .currency-label .select-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* FAQ and article content */
+  .faq-list {
+    width: 100%;
+  }
+
+  .faq-list details {
+    margin-bottom: .75rem;
+    padding: 1rem;
+  }
+
+  .faq-list summary {
+    align-items: flex-start;
+    gap: .75rem;
+    font-size: .95rem;
+    line-height: 1.45;
+  }
+
+  .faq-list summary .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 auto;
+  }
+
+  .faq-list details p {
+    margin-top: .75rem;
+    padding-right: 0;
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+
+  .prose h2 {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+  }
+
+  .prose p {
+    margin-bottom: 1rem;
+    font-size: .92rem;
+    line-height: 1.7;
+  }
+
+  /* Gallery */
+  .testimonial-gallery {
+    gap: .65rem;
+  }
+
+  .gallery-card img {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 2.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .site-footer h2 {
+    margin-bottom: .8rem;
+  }
+
+  .site-footer li {
+    margin-bottom: .55rem;
+  }
+
+  .footer-brand p {
+    margin-block: 1rem;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-block: 1rem;
+    gap: .65rem;
+    font-size: .72rem;
+    line-height: 1.5;
+  }
+
+  /* Prevent long text and controls from causing horizontal overflow */
+  .breadcrumbs,
+  .price-row,
+  .catalog-meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .button,
+  .card-book {
+    white-space: normal;
+  }
+}
+
+/* Compact phones */
+@media (max-width: 380px) {
+  .site-container {
+    padding-inline: .85rem;
+  }
+
+  .navigation .logo {
+    width: min(8.5rem, calc(100% - 3.5rem));
+  }
+
+  .hero-layout {
+    padding-inline: .85rem;
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr;
+    max-width: 19rem;
+  }
+
+  .hero-actions .button {
+    min-height: 2.75rem;
+    font-size: .82rem;
+  }
+
+  .hero-bottom {
+    column-gap: .65rem;
+    font-size: .66rem;
+  }
+
+  .card-inclusions ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .price-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Small tablets: keep the drawer comfortable without changing desktop */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #navMenu {
+    width: min(72vw, 25rem);
+  }
+
+  .site-container {
+    padding-inline: 1.5rem;
+  }
+
+  .booking-form {
+    padding: 1.5rem;
+  }
+}

@@ -51,16 +51,34 @@ for(const page of pages){
   const countCars=()=> (nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length;
   assert.equal(countCars(),6);
   nodes['#moreFleet'].listeners.click();
-  assert.equal(countCars(),20);
+  assert.equal(countCars(),21);
   nodes['#moreFleet'].listeners.click();
   assert.equal(countCars(),6);
+  const search=value=>{
+   nodes['#fleetSearch'].value=value;
+   nodes['#fleetSearch'].listeners.input();
+  };
+  search(' Toyota  AGYA ');
+  assert.equal(countCars(),1);
+  const agya=nodes['#fleetGrid'].innerHTML;
+  for(const text of ['Toyota New Agya','Automatic','Rp300,000','Rp650,000','data-book="21"']) assert(agya.includes(text));
+  assert(fs.existsSync(agya.match(/src="([^"]+)"/)[1]));
+  nodes['#calcVehicle'].value='21';
+  recalc();
+  assert.equal(total.textContent,'Rp1,950,000');
+  nodes['#calcVehicle'].value='9';
+  recalc();
   nodes['#filters'].listeners.click({target:{closest(){return {dataset:{filter:'vip'}}}}});
+  assert.equal(countCars(),0);
+  assert(nodes['#resultCount'].textContent.includes('No matches'));
+  search('');
   assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,2);
   assert(nodes['#moreFleet'].hidden);
   nodes['#currency'].listeners.change({target:{value:'SGD'}});assert(nodes['#fleetGrid'].innerHTML.includes('S$'));
   assert.equal(total.textContent,'S$'+(2100000/14223).toFixed(2));
  }
  if(page==='booking.html'||page==='kontak.html'){
+  assert(nodes['#bookingVehicle'].innerHTML.includes('value="21">Toyota New Agya'));
   assert.equal(nodes['#bookingDays'].value,'4');
   assert.equal(nodes['#bookingService'].value,'driver','Alphard cannot be self-drive');
   nodes['#bookingPickup'].value='Bandara Hang Nadim & terminal';nodes['#bookingDate'].value='2026-12-20';nodes['#bookingDays'].value='3';

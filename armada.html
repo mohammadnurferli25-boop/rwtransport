@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rental mobil RW Transport: 20 pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.">
+<meta name="description" content="Rental mobil RW Transport: 21 pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.">
 <title>Armada | RW Transport</title>
 <link rel="icon" type="image/png" sizes="75x75" href="assets/images/pav-icon-rw.png">
 <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,7 +47,12 @@
   <button class="button" type="submit" data-i18n="continueBooking">Lanjut ke pemesanan</button>
  </div>
 </form>
-<div id="filters" class="filters" role="group" aria-label="Kategori armada"></div>
+<label class="relative mt-8 block" for="fleetSearch">
+ <span class="sr-only" data-i18n="searchFleet">Cari armada berdasarkan merek atau model</span>
+ <svg class="icon pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+ <input id="fleetSearch" type="search" class="pl-12" placeholder="Cari merek atau model mobil" autocomplete="off" aria-controls="fleetGrid">
+</label>
+<div id="filters" class="filters mt-4" role="group" aria-label="Kategori armada"></div>
 <div class="catalog-meta"><p id="resultCount" role="status"></p><span data-i18n="daily">Harga per hari</span></div>
 <div class="inclusion"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><p data-i18n="included">Semua paket dengan driver termasuk parkir, BBM, dan air mineral.</p></div>
 <p class="note" data-i18n="seatNote">Jumlah baris mengikuti konfigurasi umum model; susunan kursi unit aktual perlu dikonfirmasi. Semua armada matic, kecuali Hiace dan bus (manual).</p>

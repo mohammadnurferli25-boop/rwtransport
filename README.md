@@ -17,7 +17,7 @@ Every page shares the same navigation, stylesheet, and JavaScript. Language and 
 
 ## Content
 
-- 20 vehicles, filtered by City Car (1), MPV (9), SUV (5), VIP (2), and Minibus & Bus (3).
+- 21 vehicles, searchable by make or model and filtered by City Car (2), MPV (9), SUV (5), VIP (2), and Minibus & Bus (3).
 - Indonesian / English, with saved language and currency preferences.
 - IDR base prices and estimated SGD / MYR conversions.
 - Driver packages include driver, parking, fuel, and mineral water.

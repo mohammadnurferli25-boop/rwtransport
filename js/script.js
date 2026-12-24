@@ -24,7 +24,8 @@ const FLEET = [
  ['Daihatsu Xenia','mpv',3,300000,700000,'daihatsu-xenia.webp',350,230],
  ['Daihatsu Rocky','suv',2,300000,700000,'daihatsu-rocky.webp',350,230],
  ['Hyundai Stargazer','mpv',3,300000,700000,'hyundai-stargazer.webp',350,230],
- ['Bus Medium','bus',null,false,1700000,'bus-medium.webp',350,230]
+ ['Bus Medium','bus',null,false,1700000,'bus-medium.webp',350,230],
+ ['Toyota New Agya','city',2,300000,650000,'toyota-new-agya.webp',350,230]
 ].map(([name,category,rows,self,driver,image,width,height],index)=>({id:index+1,name,category,rows,self,driver,image,width,height,manual:category==='bus'}));
 const ICON_PATHS = {"arrow": "<path d=\"M5 12h14m-6-6 6 6-6 6\"/>", "up": "<path d=\"M12 19V5m-6 6 6-6 6 6\"/>", "check": "<path d=\"m5 12 4 4L19 6\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "car": "<path d=\"m5 6-2 6v6h2v-2h14v2h2v-6l-2-6H5ZM3 12h18M7 9h10M6 14h1m10 0h1\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m2 10v-3a6 6 0 0 0-2-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "chat": "<path d=\"M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-5a9 9 0 0 1-.9-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 11h18\"/>", "settings": "<path d=\"M4 7h16M4 17h16\"/><circle cx=\"8\" cy=\"7\" r=\"2\"/><circle cx=\"16\" cy=\"17\" r=\"2\"/>"};
 function icon(name){return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;}
@@ -44,7 +45,7 @@ const COPY = {
     "headline": "Sewa mobil di Batam.\nSiap untuk rencana Anda.",
     "intro": "Dari perjalanan keluarga hingga kunjungan kerja. Pilih lepas kunci, dengan driver, atau antar-jemput bandara dan pelabuhan.",
     "explore": "Lihat pilihan armada",
-    "heroCount": "20 pilihan armada",
+    "heroCount": FLEET.length+" pilihan armada",
     "heroOptions": "Lepas kunci / Dengan driver",
     "yourWay": "PERJALANAN, CARA ANDA",
     "serviceTitle": "Layanan sesuai kebutuhan perjalanan.",
@@ -69,6 +70,8 @@ const COPY = {
     "backFleet": "Lihat armada",
     "all": "Semua armada",
     "city": "City Car",
+    "searchFleet": "Cari merek atau model mobil",
+    "noCars": "Tidak ada hasil. Coba kata kunci atau kategori lain.",
     "mpv": "MPV",
     "suv": "SUV",
     "vip": "VIP",
@@ -205,7 +208,7 @@ const COPY = {
   "en": {
     "featured": "FEATURED VEHICLES",
     "featuredTitle": "Vehicles for your journey.",
-    "viewAll": "View all 20 vehicles",
+    "viewAll": "View more vehicles",
     "showLess": "Show less",
     "closeMenu": "Close",
     "home": "Home",
@@ -217,7 +220,7 @@ const COPY = {
     "headline": "Car rental in Batam.\nReady for your plans.",
     "intro": "From family trips to business visits. Choose self-drive, a driver, or airport and ferry terminal transfers.",
     "explore": "Explore our fleet",
-    "heroCount": "20 vehicle options",
+    "heroCount": FLEET.length+" vehicle options",
     "heroOptions": "Self-drive / With driver",
     "yourWay": "TRAVEL YOUR WAY",
     "serviceTitle": "Services to suit your journey.",
@@ -242,6 +245,8 @@ const COPY = {
     "backFleet": "Explore the fleet",
     "all": "All vehicles",
     "city": "City Car",
+    "searchFleet": "Search by make or model",
+    "noCars": "No matches. Try another search or category.",
     "mpv": "MPV",
     "suv": "SUV",
     "vip": "VIP",
@@ -414,7 +419,7 @@ function renderCar(car, compact=false) {
   </div>`;
  return `<article class="car-card">
   <img class="fleet-image" src="assets/images/fleet/${car.image}" alt="${car.name}" width="${car.width}" height="${car.height}" loading="lazy" decoding="async">
-  <div class="card-top"><span class="badge">${t(car.category)}</span><span class="card-number">${String(car.id).padStart(2,'0')} / 20</span></div>
+  <div class="card-top"><span class="badge">${t(car.category)}</span><span class="card-number">${String(car.id).padStart(2,'0')} / ${FLEET.length}</span></div>
   <div class="car-body">
    <h3>${car.name}</h3>
    <p class="description">${t(car.category+'Desc')}</p>
@@ -467,9 +472,13 @@ $('#moreFleet')?.addEventListener('click',()=>{
  if(!fleetExpanded) $('#moreFleet').scrollIntoView?.({block:'center'});
 });
 function renderFleet(){
- const cars=FLEET.filter(car=>category==='all'||car.category===category);
+ const terms=$('#fleetSearch').value.toLowerCase().match(/[a-z0-9]+/g)||[];
+ const cars=FLEET.filter(car=>{
+  const name=car.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  return (category==='all'||car.category===category) && terms.every(term=>name.includes(term));
+ });
  const visible=fleetExpanded?cars:cars.slice(0,6);
- $('#resultCount').textContent=`${visible.length} / ${cars.length} ${t('result')}`;
+ $('#resultCount').textContent=cars.length ? `${visible.length} / ${cars.length} ${t('result')}` : t('noCars');
  $('#fleetGrid').innerHTML=visible.map(car=>renderCar(car)).join('');
  $('#moreFleet').hidden=cars.length<=6;
  updateToggle($('#moreFleet'),fleetExpanded,'viewAll');
@@ -477,7 +486,7 @@ function renderFleet(){
 function render(){
  document.documentElement.lang=language;
  document.title=`${t(document.body.dataset.page || 'home')} | RW Transport`;
- document.querySelector('meta[name="description"]').content=language==='id'?'Rental mobil RW Transport: 20 pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.':'RW Transport car rental: 20 vehicle options, self-drive and driver packages including fuel, parking, and mineral water.';
+ document.querySelector('meta[name="description"]').content=language==='id'?'Rental mobil RW Transport: '+FLEET.length+' pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.':'RW Transport car rental: '+FLEET.length+' vehicle options, self-drive and driver packages including fuel, parking, and mineral water.';
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
  $('#language').value=language;
  for(const code of ['id','en']) $('#lang-'+code).setAttribute('aria-pressed',String(language===code));
@@ -492,6 +501,7 @@ function render(){
  }
  renderGallery();
  if (!$('#fleetGrid')) return;
+ $('#fleetSearch').placeholder=t('searchFleet');
  $('#filters').setAttribute('aria-label',t('categoryLabel'));
  $('#filters').innerHTML=['all','city','mpv','suv','vip','bus'].map(key=>`<button class="filter-btn ${key===category?'active':''}" aria-pressed="${key===category}" data-filter="${key}">${t(key)}<span>${key==='all'?FLEET.length:FLEET.filter(car=>car.category===key).length}</span></button>`).join('');
  renderFleet();
@@ -519,6 +529,10 @@ $('#language').addEventListener('change',event=>setLanguage(event.target.value))
 for(const code of ['id','en']) $('#lang-'+code).addEventListener('click',()=>setLanguage(code));
 $('#currency')?.addEventListener('change',event=>{currency=event.target.value;try{localStorage.setItem('rw-currency',currency);}catch{}render();});
 $('#filters')?.addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(button){category=button.dataset.filter;fleetExpanded=false;render();$('#filters').querySelector(`[data-filter="${category}"]`).focus();}});
+$('#fleetSearch')?.addEventListener('input',()=>{
+ fleetExpanded=false;
+ renderFleet();
+});
 ['#fleetGrid','#featuredGrid'].forEach(selector=>{
  $(selector)?.addEventListener('click',event=>{const button=event.target.closest('[data-book]');if(button)location.href=`booking.html?vehicle=${button.dataset.book}`;});
 });
