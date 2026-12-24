@@ -34,6 +34,7 @@ const COPY = {
     "featuredTitle": "Armada untuk perjalanan Anda.",
     "viewAll": "Lihat armada lebih lengkap",
     "showLess": "Tampilkan lebih sedikit",
+    "closeMenu": "Tutup",
     "home": "Beranda",
     "fleet": "Armada",
     "services": "Layanan",
@@ -206,6 +207,7 @@ const COPY = {
     "featuredTitle": "Vehicles for your journey.",
     "viewAll": "View all 20 vehicles",
     "showLess": "Show less",
+    "closeMenu": "Close",
     "home": "Home",
     "fleet": "Our fleet",
     "services": "Services",
@@ -513,7 +515,18 @@ $('#filters')?.addEventListener('click',event=>{const button=event.target.closes
  $(selector)?.addEventListener('click',event=>{const button=event.target.closest('[data-book]');if(button)location.href=`booking.html?vehicle=${button.dataset.book}`;});
 });
 $('#contactButton')?.addEventListener('click',()=>contact());
-$('#menuToggle').addEventListener('click',()=>{const open=$('#navMenu').classList.toggle('show');$('#menuToggle').setAttribute('aria-expanded',String(open));});
+$('#menuToggle').addEventListener('click',()=>{
+ const open=$('#navMenu').classList.toggle('show');
+ $('#menuToggle').setAttribute('aria-expanded',String(open));
+ if(open){
+  $('#navMenu').scrollTop=0;
+  $('#menuClose').focus();
+ }
+});
+$('#menuClose').addEventListener('click',()=>{
+ closeMenu();
+ $('#menuToggle').focus();
+});
 function closeMenu(){
  $('#navMenu').classList.remove('show');
  $('#menuToggle').setAttribute('aria-expanded','false');

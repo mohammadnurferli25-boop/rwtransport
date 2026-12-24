@@ -79,6 +79,7 @@
  .language .select-control { @apply w-28; }
  .language select { @apply border-white/20 bg-ink text-white hover:border-white/40 focus-visible:outline-mint; }
  .language .icon { @apply text-white/70; }
+ #menuClose { display:none; }
  .menu-toggle { @apply hidden min-h-11 min-w-11 items-center justify-center rounded-control border border-white/20; }
  .eyebrow { @apply mb-4 text-xs font-semibold uppercase leading-5 tracking-widest text-muted; }
  .hero {
@@ -359,14 +360,15 @@
  }
  @media(max-width:1100px) {
   .navigation { @apply min-h-20 flex-wrap gap-3 py-3; }
-  .menu-toggle { @apply ml-auto inline-flex shrink-0; }
+  .menu-toggle { @apply order-first inline-flex shrink-0; }
   #navMenu {
-   @apply absolute right-0 top-full hidden w-1/2 overflow-y-auto overscroll-contain border-t border-white/10 bg-ink px-4 pt-3 text-left shadow-xl;
+   @apply absolute left-0 top-full hidden w-1/2 overflow-y-auto overscroll-contain border-t border-white/10 bg-ink px-4 text-left shadow-xl;
    height:calc(100vh - 100%);
    height:calc(100dvh - 100%);
    padding-bottom:calc(1rem + env(safe-area-inset-bottom));
   }
   #navMenu.show { display:block; }
+  #menuClose { @apply sticky top-0 z-20 flex min-h-12 w-full items-center justify-between border-b border-white/15 bg-ink text-white hover:text-mint; }
   .nav-links { @apply flex-col items-stretch gap-0; }
   #navMenu a { @apply min-h-12 justify-start whitespace-normal text-left; }
   #navMenu .language { @apply mt-3 flex flex-col items-start gap-2 border-t border-white/10 pt-4; }

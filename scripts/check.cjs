@@ -21,6 +21,12 @@ for(const page of pages){
  }
  ctx.location.search='?vehicle=1&service=self&days=4';
  vm.runInNewContext(source,ctx);
+ const toggle=nodes['#menuToggle'];
+ toggle.setAttribute=(key,value)=>{toggle[key]=value};
+ toggle.listeners.click();
+ assert.equal(toggle['aria-expanded'],'true');
+ nodes['#menuClose'].listeners.click();
+ assert.equal(toggle['aria-expanded'],'false');
  if(page==='armada.html')assert.equal(nodes['#calcTotal'].textContent,'Rp300.000');
  for(const lang of ['id','en']){
   nodes['#language'].listeners.change({target:{value:lang}});
