@@ -191,7 +191,8 @@
  .contact-details address { @apply text-muted; }
  .contact-booking-layout .booking-form { @apply min-w-0; border-color:rgb(255 255 255 / 85%); }
  .contact-booking-layout input,.contact-booking-layout select { background:rgb(255 255 255 / 80%); }
- .testimonial-gallery { @apply grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4; }
+ .testimonial-gallery { @apply grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4; }
+ .featured-action:has(button[hidden]) { display:none; }
  .gallery-card { @apply min-w-0 overflow-hidden transition-shadow; }
  .gallery-card img { @apply block aspect-[3/4] h-auto w-full object-cover; }
  .contact-grid { @apply grid gap-6 md:grid-cols-2; }

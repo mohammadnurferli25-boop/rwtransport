@@ -12,6 +12,8 @@ for(const page of pages){
  const trans=[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>({...element(),dataset:{i18n:m[1]}}));
  const doc={addEventListener(){},body:{dataset:{page:html.match(/data-page="([^"]+)"/)[1]}},documentElement:{},querySelector(s){if(s.startsWith('meta'))return element();if(s.includes('option'))return element();return nodes[s]||null},querySelectorAll(){return trans}};
  let opened='';const ctx={document:doc,localStorage:{getItem(){return null},setItem(){}},Intl,Date,URLSearchParams,location:{search:'?vehicle=1'},window:{open(url){opened=url}}};
+ const gallery=Array.from(html.matchAll(/<figure class="gallery-card/g),element);
+ doc.querySelectorAll=selector=>selector==='#galleryGrid .gallery-card'?gallery:trans;
  if(nodes['#bookingService']){nodes['#bookingService'].value='self';nodes['#bookingVehicle'].value='1';}
  if(nodes['#rentalCalculator']){
   nodes['#calcService'].value='self';
@@ -40,9 +42,15 @@ for(const page of pages){
    nodes['#calcDays'].value=days;recalc();assert.equal(total.textContent,'—');
   }
   nodes['#calcDays'].value='3';recalc();
-  assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,20);
+  const countCars=()=> (nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length;
+  assert.equal(countCars(),6);
+  nodes['#moreFleet'].listeners.click();
+  assert.equal(countCars(),20);
+  nodes['#moreFleet'].listeners.click();
+  assert.equal(countCars(),6);
   nodes['#filters'].listeners.click({target:{closest(){return {dataset:{filter:'vip'}}}}});
   assert.equal((nodes['#fleetGrid'].innerHTML.match(/class="car-card"/g)||[]).length,2);
+  assert(nodes['#moreFleet'].hidden);
   nodes['#currency'].listeners.change({target:{value:'SGD'}});assert(nodes['#fleetGrid'].innerHTML.includes('S$'));
   assert.equal(total.textContent,'S$'+(2100000/14223).toFixed(2));
  }
@@ -61,12 +69,18 @@ for(const page of pages){
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
  if(page==='index.html'){
+  assert.equal(nodes['#featuredGrid'].innerHTML.match(/class="car-card"/g).length,3);
   const photos=html.match(/testimoni-\d{2}\.webp/g)||[];
   assert.equal(photos.length,4);
   assert.equal(new Set(photos).size,4);
   assert(photos.every(photo=>/^testimoni-0[1-8]\.webp$/.test(photo)));
  }
  if(page==='testimoni.html'){
+  assert.equal(gallery.filter(card=>!card.hidden).length,8);
+  nodes['#morePhotos'].listeners.click();
+  assert.equal(gallery.filter(card=>!card.hidden).length,28);
+  nodes['#morePhotos'].listeners.click();
+  assert.equal(gallery.filter(card=>!card.hidden).length,8);
   const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.webp/g)||[];
   assert.equal(photos.length,28);
   assert.equal(new Set(photos).size,photos.length);
