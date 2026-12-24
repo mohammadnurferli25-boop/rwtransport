@@ -246,7 +246,7 @@
  .site-footer a { @apply hover:text-mint focus-visible:outline-mint; }
  .footer-brand p { @apply my-6 max-w-xs; }
  .footer-cta { @apply text-mint; }
- .footer-label { @apply mb-2 mt-5 block text-xs font-medium text-stone-500; }
+ .footer-label { @apply mb-2 mt-5 block text-xs font-medium text-stone-400; }
  .footer-label:first-of-type { @apply mt-0; }
  .footer-bottom { @apply mt-12 flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs sm:flex-row; }
  /* Shared glass surfaces across all eight pages. Keep text fully opaque. */
@@ -324,7 +324,7 @@
   }
   .hero-picture::before {
    content:""; position:absolute; inset:-1rem; z-index:-1;
-   background:url('../assets/images/hero-banner-mobile-rw.webp') center bottom / cover;
+   background:linear-gradient(#008081, #628a89 70%, #4f625a);
    filter:blur(16px);
   }
   .hero-banner {
@@ -495,7 +495,7 @@
   }
 
   #navMenu {
-    width: min(88vw, 22rem);
+    width: 50%;
     padding-inline: 1rem;
     border-radius: 1.1rem 0 0 1.1rem;
   }
@@ -641,7 +641,7 @@
   }
 
   .filter-btn {
-    min-height: 2.65rem;
+    min-height: 2.75rem;
     padding: .55rem .8rem;
     font-size: .8rem;
   }
@@ -919,7 +919,7 @@
 /* Small tablets: keep the drawer comfortable without changing desktop */
 @media (min-width: 768px) and (max-width: 1023px) {
   #navMenu {
-    width: min(72vw, 25rem);
+    width: 50%;
   }
 
   .site-container {
@@ -929,4 +929,19 @@
   .booking-form {
     padding: 1.5rem;
   }
+}
+
+@media (max-width: 1100px) {
+  #navMenu { padding-inline:clamp(.5rem,2.6vw,1rem); }
+  #navMenu a { padding-inline:.5rem; }
+  .language-options button { position:relative; }
+  .language-options button::after { content:""; position:absolute; inset:-6px 0; }
+  .rate-note a, .site-footer li a, .footer-bottom a, .text-link, .footer-cta, .breadcrumbs a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    max-width:100%;
+  }
+  .site-footer li { margin-bottom:0; }
+  .faq-list summary { min-height:44px; }
 }
