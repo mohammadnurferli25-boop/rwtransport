@@ -1,0 +1,138 @@
+[
+  {
+    "file": "index",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:39:42.864Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "2.6 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "armada",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:39:50.780Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.5 s",
+      "total-blocking-time": "20 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "booking",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:39:57.871Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.5 s",
+      "total-blocking-time": "10 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "testimoni",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:40:04.661Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "2.3 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "kontak",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:40:11.793Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.5 s",
+      "total-blocking-time": "20 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "faq",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:40:18.396Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.1 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "tentang",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:40:24.908Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.1 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "file": "privasi",
+    "version": "13.9.1",
+    "time": "2026-12-24T18:40:31.292Z",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.1 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0"
+    }
+  }
+]

@@ -76,6 +76,34 @@ for(const page of pages){
   assert(nodes['#moreFleet'].hidden);
   nodes['#currency'].listeners.change({target:{value:'SGD'}});assert(nodes['#fleetGrid'].innerHTML.includes('S$'));
   assert.equal(total.textContent,'S$'+(2100000/14223).toFixed(2));
+  const cars=vm.runInContext('FLEET',ctx);
+  let prices=0;
+  for(const car of cars) assert(fs.existsSync('assets/images/fleet/'+car.image),car.name);
+  for(const category of ['city','mpv','suv','vip','bus','all']){
+   nodes['#filters'].listeners.click({target:{closest:()=>({dataset:{filter:category}})}});
+   if(!nodes['#moreFleet'].hidden) nodes['#moreFleet'].listeners.click();
+   assert.equal(countCars(),cars.filter(car=>category==='all'||car.category===category).length);
+  }
+  for(const lang of ['id','en']){
+   nodes['#lang-'+lang].listeners.click();
+   assert.equal(doc.documentElement.lang,lang);
+   for(const currency of ['IDR','MYR','SGD']){
+    nodes['#currency'].listeners.change({target:{value:currency}});
+    for(const car of cars) for(const service of ['driver','self']){
+     if(typeof car[service]!=='number') continue;
+     for(const days of [1,365]){
+      nodes['#calcVehicle'].value=String(car.id);
+      nodes['#calcService'].value=service;
+      nodes['#calcDays'].value=String(days);
+      recalc();
+      const expected=vm.runInContext('money('+(car[service]*days)+')',ctx);
+      assert.equal(total.textContent,expected,car.name+' '+service);
+      prices++;
+     }
+    }
+   }
+  }
+  console.log('PASS calculator:',prices,'daily rate and duration combinations');
  }
  if(page==='booking.html'||page==='kontak.html'){
   assert(nodes['#bookingVehicle'].innerHTML.includes('value="21">Toyota New Agya'));
@@ -87,7 +115,7 @@ for(const page of pages){
   for (const carId of ['1','10','11','20']) { nodes['#bookingVehicle'].value=carId; nodes['#bookingService'].value='self'; nodes['#bookingVehicle'].listeners.change(); assert.equal(nodes['#bookingService'].value,'driver'); }
   nodes['#bookingVehicle'].value='9'; nodes['#bookingService'].value='self'; nodes['#bookingVehicle'].listeners.change(); assert.equal(nodes['#bookingService'].value,'self');
  }
- for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+ for(const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)){
   const target=match[1].split(/[?#]/)[0];if(!target||/^[a-z]+:/i.test(target))continue;
   assert(fs.existsSync(target),`${page}: missing ${target}`);
  }

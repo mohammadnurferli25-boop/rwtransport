@@ -60,6 +60,7 @@ const COPY = {
     "included": "Semua paket dengan driver termasuk parkir, BBM, dan air mineral.",
     "seatNote": "Jumlah baris mengikuti konfigurasi umum model; susunan kursi unit aktual perlu dikonfirmasi. Semua armada matic, kecuali Hiace dan bus (manual).",
     "rateSource": "Sumber kurs referensi",
+    "aboutHighlights": "Keunggulan layanan",
     "aboutTitle": "Tentang RW Transport",
     "aboutText": "Kami menyediakan rental mobil untuk perjalanan pribadi, keluarga, bisnis, dan rombongan. Dari city car yang praktis, SUV yang lapang, hingga pilihan VIP dan bus, temukan kendaraan yang sesuai kebutuhan Anda.",
     "start": "MULAI PERJALANAN",
@@ -235,6 +236,7 @@ const COPY = {
     "included": "Every driver package includes parking, fuel, and mineral water.",
     "seatNote": "Seat rows reflect typical model configurations; confirm the layout of your actual vehicle. All vehicles are automatic except Hiace and buses (manual).",
     "rateSource": "Reference exchange rate source",
+    "aboutHighlights": "Service highlights",
     "aboutTitle": "About RW Transport",
     "aboutText": "We offer car rentals for personal, family, business, and group travel. From practical city cars and spacious SUVs to VIP vehicles and buses, find the right option for your journey.",
     "start": "START YOUR JOURNEY",
@@ -568,6 +570,7 @@ if (bookingForm) {
  if(validDays(days)) $('#bookingDays').value=String(days);
  $('#bookingVehicle').innerHTML = FLEET.map(car => `<option value="${car.id}">${car.name}</option>`).join('');
  if (FLEET.some(car => String(car.id) === params.get('vehicle'))) $('#bookingVehicle').value = params.get('vehicle');
+ else if(params.get('service')==='self') $('#bookingVehicle').value=String(FLEET.find(car=>car.self!==false).id);
  if (['self','driver','transfer'].includes(params.get('service'))) $('#bookingService').value = params.get('service');
  const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
  $('#bookingDate').min = today;
