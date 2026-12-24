@@ -32,7 +32,8 @@ const COPY = {
   "id": {
     "featured": "ARMADA PILIHAN",
     "featuredTitle": "Armada untuk perjalanan Anda.",
-    "viewAll": "Lihat semua 20 armada",
+    "viewAll": "Lihat armada lebih lengkap",
+    "showLess": "Tampilkan lebih sedikit",
     "home": "Beranda",
     "fleet": "Armada",
     "services": "Layanan",
@@ -88,7 +89,7 @@ const COPY = {
     "vipDesc": "Pilihan premium untuk perjalanan bisnis dan momen istimewa.",
     "busDesc": "Untuk perjalanan rombongan. Hanya tersedia dengan driver.",
     "testimonials": "Testimoni",
-    "allTestimonials": "Lihat semua testimoni",
+    "allTestimonials": "Lihat testimoni lebih lengkap",
     "faq": "FAQ",
     "privacy": "Privasi & layanan",
     "booking": "Pemesanan",
@@ -204,6 +205,7 @@ const COPY = {
     "featured": "FEATURED VEHICLES",
     "featuredTitle": "Vehicles for your journey.",
     "viewAll": "View all 20 vehicles",
+    "showLess": "Show less",
     "home": "Home",
     "fleet": "Our fleet",
     "services": "Services",
@@ -402,8 +404,8 @@ const FLEET_ICONS = {
 function fleetIcon(name) {
  return `<svg class="icon fleet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">${FLEET_ICONS[name]}</svg>`;
 }
-function renderCar(car) {
- const inclusions = car.driver === false ? '' : `
+function renderCar(car, compact=false) {
+ const inclusions = compact || car.driver === false ? '' : `
   <div class="card-inclusions">
    <p class="card-inclusions-title">${t('packageIncludes')}</p>
    <ul>${[['user-circle','includedDriver'],['fire','includedFuel'],['map-pin','includedParking'],['beaker','includedWater']].map(([name,label]) => `<li>${fleetIcon(name)}<span>${t(label)}</span></li>`).join('')}</ul>
@@ -440,6 +442,36 @@ if(calculator){
  $('#calcVehicle').value='9';
  calculator.addEventListener('input',updateCalculator);
 }
+let fleetExpanded=false, photosExpanded=false;
+function updateToggle(button,expanded,key){
+ button.setAttribute('aria-expanded',String(expanded));
+ button.textContent=t(expanded?'showLess':key);
+}
+function renderGallery(){
+ if(!$('#morePhotos')) return;
+ document.querySelectorAll('#galleryGrid .gallery-card').forEach((card,i)=>{
+  card.hidden=!photosExpanded && i>=8;
+ });
+ updateToggle($('#morePhotos'),photosExpanded,'allTestimonials');
+}
+$('#morePhotos')?.addEventListener('click',()=>{
+ photosExpanded=!photosExpanded;
+ renderGallery();
+ if(!photosExpanded) $('#morePhotos').scrollIntoView?.({block:'center'});
+});
+$('#moreFleet')?.addEventListener('click',()=>{
+ fleetExpanded=!fleetExpanded;
+ renderFleet();
+ if(!fleetExpanded) $('#moreFleet').scrollIntoView?.({block:'center'});
+});
+function renderFleet(){
+ const cars=FLEET.filter(car=>category==='all'||car.category===category);
+ const visible=fleetExpanded?cars:cars.slice(0,6);
+ $('#resultCount').textContent=`${visible.length} / ${cars.length} ${t('result')}`;
+ $('#fleetGrid').innerHTML=visible.map(car=>renderCar(car)).join('');
+ $('#moreFleet').hidden=cars.length<=6;
+ updateToggle($('#moreFleet'),fleetExpanded,'viewAll');
+}
 function render(){
  document.documentElement.lang=language;
  document.title=`${t(document.body.dataset.page || 'home')} | RW Transport`;
@@ -452,15 +484,14 @@ function render(){
  if (calculator) updateCalculator();
  if ($('#rateNote')) $('#rateNote').textContent=t('rate');
  if ($('#featuredGrid')) {
-  const featuredIds=[1,2,6,9,13,11];
-  $('#featuredGrid').innerHTML=featuredIds.map(id=>FLEET.find(car=>car.id===id)).map(renderCar).join('');
+  const featuredIds=[9,2,1];
+  $('#featuredGrid').innerHTML=featuredIds.map(id=>FLEET.find(car=>car.id===id)).map(car=>renderCar(car,true)).join('');
  }
+ renderGallery();
  if (!$('#fleetGrid')) return;
  $('#filters').setAttribute('aria-label',t('categoryLabel'));
  $('#filters').innerHTML=['all','city','mpv','suv','vip','bus'].map(key=>`<button class="filter-btn ${key===category?'active':''}" aria-pressed="${key===category}" data-filter="${key}">${t(key)}<span>${key==='all'?FLEET.length:FLEET.filter(car=>car.category===key).length}</span></button>`).join('');
- const cars=FLEET.filter(car=>category==='all'||car.category===category);
- $('#resultCount').textContent=`${cars.length} / ${FLEET.length} ${t('result')}`;
- $('#fleetGrid').innerHTML=cars.map(renderCar).join('');
+ renderFleet();
  $('#rateNote').textContent=t('rate');
 }
 
@@ -477,7 +508,7 @@ function contact(car){
 }
 $('#language').addEventListener('change',event=>{language=event.target.value;try{localStorage.setItem('rw-language',language);}catch{}render();});
 $('#currency')?.addEventListener('change',event=>{currency=event.target.value;try{localStorage.setItem('rw-currency',currency);}catch{}render();});
-$('#filters')?.addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(button){category=button.dataset.filter;render();$('#filters').querySelector(`[data-filter="${category}"]`).focus();}});
+$('#filters')?.addEventListener('click',event=>{const button=event.target.closest('[data-filter]');if(button){category=button.dataset.filter;fleetExpanded=false;render();$('#filters').querySelector(`[data-filter="${category}"]`).focus();}});
 ['#fleetGrid','#featuredGrid'].forEach(selector=>{
  $(selector)?.addEventListener('click',event=>{const button=event.target.closest('[data-book]');if(button)location.href=`booking.html?vehicle=${button.dataset.book}`;});
 });
