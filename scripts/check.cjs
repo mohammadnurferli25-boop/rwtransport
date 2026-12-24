@@ -61,13 +61,13 @@ for(const page of pages){
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
  if(page==='index.html'){
-  const photos=html.match(/testimoni-\d{2}\.jpg/g)||[];
+  const photos=html.match(/testimoni-\d{2}\.webp/g)||[];
   assert.equal(photos.length,4);
   assert.equal(new Set(photos).size,4);
-  assert(photos.every(photo=>/^testimoni-0[1-8]\.jpg$/.test(photo)));
+  assert(photos.every(photo=>/^testimoni-0[1-8]\.webp$/.test(photo)));
  }
  if(page==='testimoni.html'){
-  const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.jpg/g)||[];
+  const photos=html.match(/assets\/images\/testimonials\/testimoni-\d{2}\.webp/g)||[];
   assert.equal(photos.length,28);
   assert.equal(new Set(photos).size,photos.length);
   assert(!html.includes('placeholder.svg'));

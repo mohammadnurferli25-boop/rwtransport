@@ -321,7 +321,7 @@
   }
   .hero-picture::before {
    content:""; position:absolute; inset:-1rem; z-index:-1;
-   background:url('../assets/images/hero-banner-mobile-rw.jpg') center bottom / cover;
+   background:url('../assets/images/hero-banner-mobile-rw.webp') center bottom / cover;
    filter:blur(16px);
   }
   .hero-banner {

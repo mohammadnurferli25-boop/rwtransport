@@ -5,26 +5,26 @@ const WHATSAPP_NUMBER = '6287831700241';
 const EXCHANGE_RATES = { IDR: 1, SGD: 14223, MYR: 4446 };
 // null = price awaiting confirmation; false = service unavailable. Prices are IDR/day.
 const FLEET = [
- ['Toyota New Alphard','vip',3,false,null,'toyota-new-alphard.jpg',350,230],
- ['Toyota Innova Zenix G','mpv',3,600000,1200000,'toyota-innova-zenix-g.jpg',350,230],
- ['Toyota Innova Zenix Q','vip',3,1200000,1900000,'toyota-innova-zenix-q.jpg',350,230],
- ['Toyota Innova Reborn','mpv',3,600000,1200000,'toyota-innova-reborn.jpg',350,230],
- ['Toyota Innova Venturer','mpv',3,600000,1200000,'toyota-innova-venturer.jpg',350,230],
- ['Toyota Fortuner','suv',3,1200000,1900000,'toyota-fortuner.jpg',350,230],
- ['Toyota Raize','suv',2,300000,700000,'toyota-raize.jpg',350,230],
- ['Toyota Veloz','mpv',3,350000,850000,'toyota-veloz.jpg',350,230],
- ['Toyota Avanza','mpv',3,300000,700000,'toyota-avanza.jpg',350,230],
- ['Toyota Hiace Commuter','bus',null,false,1400000,'toyota-hiace-commuter.jpg',350,230],
- ['Toyota Hiace Premio','bus',null,false,2000000,'toyota-hiace-premio.jpg',350,230],
- ['Toyota Calya','mpv',3,300000,700000,'toyota-calya.jpg',350,230],
- ['Honda Brio','city',2,300000,700000,'honda-brio.jpg',350,230],
- ['Honda New HR-V','suv',2,600000,1000000,'honda-new-hrv.jpg',350,230],
- ['Mitsubishi Pajero Sport','suv',3,1200000,1900000,'mitsubishi-pajero-sport.jpg',350,230],
- ['Mitsubishi Xpander Sport','mpv',3,350000,850000,'mitsubishi-xpander-sport.jpg',350,230],
- ['Daihatsu Xenia','mpv',3,300000,700000,'daihatsu-xenia.jpg',350,230],
- ['Daihatsu Rocky','suv',2,300000,700000,'daihatsu-rocky.jpg',350,230],
- ['Hyundai Stargazer','mpv',3,300000,700000,'hyundai-stargazer.jpg',350,230],
- ['Bus Medium','bus',null,false,1700000,'bus-medium.jpg',350,230]
+ ['Toyota New Alphard','vip',3,false,null,'toyota-new-alphard.webp',350,230],
+ ['Toyota Innova Zenix G','mpv',3,600000,1200000,'toyota-innova-zenix-g.webp',350,230],
+ ['Toyota Innova Zenix Q','vip',3,1200000,1900000,'toyota-innova-zenix-q.webp',350,230],
+ ['Toyota Innova Reborn','mpv',3,600000,1200000,'toyota-innova-reborn.webp',350,230],
+ ['Toyota Innova Venturer','mpv',3,600000,1200000,'toyota-innova-venturer.webp',350,230],
+ ['Toyota Fortuner','suv',3,1200000,1900000,'toyota-fortuner.webp',350,230],
+ ['Toyota Raize','suv',2,300000,700000,'toyota-raize.webp',350,230],
+ ['Toyota Veloz','mpv',3,350000,850000,'toyota-veloz.webp',350,230],
+ ['Toyota Avanza','mpv',3,300000,700000,'toyota-avanza.webp',350,230],
+ ['Toyota Hiace Commuter','bus',null,false,1400000,'toyota-hiace-commuter.webp',350,230],
+ ['Toyota Hiace Premio','bus',null,false,2000000,'toyota-hiace-premio.webp',350,230],
+ ['Toyota Calya','mpv',3,300000,700000,'toyota-calya.webp',350,230],
+ ['Honda Brio','city',2,300000,700000,'honda-brio.webp',350,230],
+ ['Honda New HR-V','suv',2,600000,1000000,'honda-new-hrv.webp',350,230],
+ ['Mitsubishi Pajero Sport','suv',3,1200000,1900000,'mitsubishi-pajero-sport.webp',350,230],
+ ['Mitsubishi Xpander Sport','mpv',3,350000,850000,'mitsubishi-xpander-sport.webp',350,230],
+ ['Daihatsu Xenia','mpv',3,300000,700000,'daihatsu-xenia.webp',350,230],
+ ['Daihatsu Rocky','suv',2,300000,700000,'daihatsu-rocky.webp',350,230],
+ ['Hyundai Stargazer','mpv',3,300000,700000,'hyundai-stargazer.webp',350,230],
+ ['Bus Medium','bus',null,false,1700000,'bus-medium.webp',350,230]
 ].map(([name,category,rows,self,driver,image,width,height],index)=>({id:index+1,name,category,rows,self,driver,image,width,height,manual:category==='bus'}));
 const ICON_PATHS = {"arrow": "<path d=\"M5 12h14m-6-6 6 6-6 6\"/>", "up": "<path d=\"M12 19V5m-6 6 6-6 6 6\"/>", "check": "<path d=\"m5 12 4 4L19 6\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "car": "<path d=\"m5 6-2 6v6h2v-2h14v2h2v-6l-2-6H5ZM3 12h18M7 9h10M6 14h1m10 0h1\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 21v-3a6 6 0 0 1 12 0v3m2-16a3 3 0 0 1 0 6m2 10v-3a6 6 0 0 0-2-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "chat": "<path d=\"M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-5a9 9 0 0 1-.9-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 11h18\"/>", "settings": "<path d=\"M4 7h16M4 17h16\"/><circle cx=\"8\" cy=\"7\" r=\"2\"/><circle cx=\"16\" cy=\"17\" r=\"2\"/>"};
 function icon(name){return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;}
