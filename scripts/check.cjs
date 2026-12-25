@@ -122,7 +122,9 @@ for(const page of pages){
  }
  for(const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)){
   const target=match[1].split(/[?#]/)[0];if(!target||/^[a-z]+:/i.test(target))continue;
-  assert(fs.existsSync(target),`${page}: missing ${target}`);
+  assert(!target.endsWith('.html'), 'Expected clean URL: '+target);
+  const local = target.startsWith('/') ? (target.slice(1)||'index')+'.html' : target;
+  assert(fs.existsSync(local),`${page}: missing ${target}`);
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${page}: exactly one main heading`);
  if(page==='index.html'){
@@ -164,7 +166,7 @@ try {
  assert.equal(sitemap.match(/<loc>/g).length,pages.length);
  const titles = new Set(), descriptions = new Set();
  for (const file of pages) {
-  const url = origin+'/'+(file==='index.html'?'':file);
+  const url = origin+'/'+(file==='index.html'?'':file.slice(0,-5));
   const html = read(file);
   assert(sitemap.includes('<loc>'+url+'</loc>'));
   assert(html.includes('<link rel="canonical" href="'+url+'">'));

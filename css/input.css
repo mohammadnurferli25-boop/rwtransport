@@ -91,7 +91,7 @@
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(90deg, #004e50 0%, #006968ed 41%, transparent 64%);
  }
- .hero-picture { filter:url(#banner-teal); display:block; width:100%; pointer-events:none; }
+ .hero-picture { display:block; width:100%; pointer-events:none; }
  .hero-banner { @apply block h-auto w-full; }
  .hero-layout { @apply relative z-10 py-12; }
  .hero h1 { @apply max-w-4xl; font-size:clamp(2.25rem, 5vw, 3.75rem); line-height:1.12; letter-spacing:-0.035em; white-space:pre-line; }

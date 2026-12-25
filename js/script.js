@@ -521,7 +521,7 @@ function validContact(){return /^[1-9]\d{7,14}$/.test(WHATSAPP_NUMBER);}
 function contact(car){
  if(!validContact()) {
   if ($('#contactStatus')) $('#contactStatus').textContent=t('noContact');
-  else location.href='kontak.html';
+  else location.href='/kontak';
   return;
  }
  const details=car?` ${car.name} (${car.self===false?t('driver'):t('self')+' / '+t('driver')})`:'';
@@ -543,7 +543,7 @@ $('#fleetSearch')?.addEventListener('input',()=>{
  renderFleet();
 });
 ['#fleetGrid','#featuredGrid'].forEach(selector=>{
- $(selector)?.addEventListener('click',event=>{const button=event.target.closest('[data-book]');if(button)location.href=`booking.html?vehicle=${button.dataset.book}`;});
+ $(selector)?.addEventListener('click',event=>{const button=event.target.closest('[data-book]');if(button)location.href=`/booking?vehicle=${button.dataset.book}`;});
 });
 $('#contactButton')?.addEventListener('click',()=>contact());
 $('#menuToggle').addEventListener('click',()=>{

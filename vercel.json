@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [{ "source": "/index", "destination": "/", "permanent": true }],
   "framework": null,
   "buildCommand": "npm run build && npm run check && node scripts/package-site.cjs",
   "outputDirectory": "dist"

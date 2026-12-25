@@ -1,6 +1,6 @@
 # RW Transport
 
-Static rental catalogue built with HTML, Tailwind CSS, and vanilla JavaScript. Open `index.html` or serve the repository with `python3 -m http.server 8000`.
+Static rental catalogue built with HTML, Tailwind CSS, and vanilla JavaScript. Use `vercel dev` to preview clean URLs and redirects locally.
 
 ## Pages
 

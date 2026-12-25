@@ -44,7 +44,7 @@ module.exports = function packagePages(root, output) {
   const urls = [];
   for (const file of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
-    const url = file === 'index.html' ? home : home + file;
+    const url = file === 'index.html' ? home : home + path.basename(file, '.html');
     urls.push(url);
     const title = html.match(/<title>(.*?)<\/title>/)[1];
     const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
