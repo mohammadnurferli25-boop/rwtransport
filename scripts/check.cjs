@@ -10,7 +10,10 @@ for(const page of pages){
  for(const match of html.matchAll(/id="([^"]+)"/g)) {assert(!nodes['#'+match[1]],`Duplicate ID ${page}: ${match[1]}`);nodes['#'+match[1]]=element();}
  function element(){return {value:'',textContent:'',innerHTML:'',listeners:{},addEventListener(e,f){this.listeners[e]=f},setAttribute(){},focus(){},reportValidity(){return true},classList:{toggle(){return true},remove(){}},querySelector(){return element()}}}
  const trans=[...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>({...element(),dataset:{i18n:m[1]}}));
- const doc={addEventListener(){},body:{dataset:{page:html.match(/data-page="([^"]+)"/)[1]}},documentElement:{},querySelector(s){if(s.startsWith('meta'))return element();if(s.includes('option'))return element();return nodes[s]||null},querySelectorAll(){return trans}};
+ const title=html.match(/<title>(.+?)<\/title>/)[1];
+ const [,content,en]=html.match(/<meta name="description" content="([^"]+)" data-en="([^"]+)">/);
+ const description={content,dataset:{en}};
+ const doc={title,addEventListener(){},body:{dataset:{page:html.match(/data-page="([^"]+)"/)[1]}},documentElement:{},querySelector(s){if(s.startsWith('meta'))return description;if(s.includes('option'))return element();return nodes[s]||null},querySelectorAll(){return trans}};
  let opened='';const ctx={document:doc,localStorage:{getItem(){return null},setItem(){}},Intl,Date,URLSearchParams,location:{search:'?vehicle=1'},window:{open(url){opened=url}}};
  const gallery=Array.from(html.matchAll(/<figure class="gallery-card/g),element);
  doc.querySelectorAll=selector=>selector==='#galleryGrid .gallery-card'?gallery:trans;
@@ -28,10 +31,12 @@ for(const page of pages){
  nodes['#menuClose'].listeners.click();
  assert.equal(toggle['aria-expanded'],'false');
  if(page==='armada.html')assert.equal(nodes['#calcTotal'].textContent,'Rp300.000');
- for(const lang of ['id','en']){
+ for(const lang of ['en','id','en']){
   nodes['#language'].listeners.change({target:{value:lang}});
   for(const el of trans)assert.equal(typeof el.textContent,'string',`${page} missing ${lang}: ${el.dataset.i18n}`);
   assert(!doc.title.includes('undefined'));
+  assert.equal(description.content,lang==='id'?content:en);
+  if(lang==='id')assert.equal(doc.title,title);
  }
  if(page==='armada.html'){
   const recalc=nodes['#rentalCalculator'].listeners.input;

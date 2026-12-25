@@ -114,6 +114,8 @@ const COPY = {
     "expDesc2": "Proses pemesanan cepat, transparan, dan didukung tim yang siap membantu selama masa sewa.",
     "aboutIntro": "RW Transport adalah penyedia layanan sewa kendaraan dan transportasi terpercaya di Batam. Berpengalaman lebih dari 5 tahun melayani kebutuhan mobilitas individu, keluarga, hingga perjalanan dinas perusahaan, kami mengutamakan ketepatan waktu, kenyamanan, dan kondisi kendaraan yang selalu prima.",
     "aboutFleet": "Didukung oleh lebih dari 20 unit armada yang terawat rutin dan bersih, kami siap mendampingi setiap perjalanan Anda—baik untuk sewa harian lepas kunci, layanan dengan pengemudi berpengalaman, maupun antar-jemput bandara dan pelabuhan di seluruh area Batam.",
+    "priceQ": "Berapa harga sewa mobil per hari di Batam?",
+    "priceA": "Di RW Transport, Toyota Avanza disewakan seharga Rp300.000 per hari untuk lepas kunci atau Rp700.000 per hari dengan sopir. Paket dengan sopir sudah termasuk BBM, parkir, dan air mineral. Konfirmasikan rute, tanggal, dan harga akhir melalui WhatsApp.",
     "q0": "Bagaimana cara memesan mobil di RW Transport?",
     "a0": "Anda dapat memilih armada dan tanggal sewa yang diinginkan melalui website ini, lalu klik tombol Pesan via WhatsApp atau hubungi admin kami langsung di 0878 3170 0241. Tim kami akan mengecek ketersediaan unit dan memandu proses pemesanan secara langsung.",
     "q1": "Apakah bisa bayar langsung lewat website?",
@@ -290,6 +292,8 @@ const COPY = {
     "expDesc2": "Fast, transparent booking, supported by a team ready to help throughout your rental.",
     "aboutIntro": "RW Transport is a trusted vehicle rental and transport provider in Batam. With more than 5 years of experience serving individuals, families, and corporate travel, we prioritise punctuality, comfort, and well-maintained vehicles.",
     "aboutFleet": "With more than 20 clean, regularly maintained vehicles, we support your journeys with daily self-drive rentals, experienced drivers, and airport and ferry terminal transfers throughout Batam.",
+    "priceQ": "How much does it cost to rent a car in Batam per day?",
+    "priceA": "A Toyota Avanza costs IDR 300,000 per day for self-drive or IDR 700,000 with a driver, including fuel, parking and mineral water. Confirm the route, date and final price via WhatsApp.",
     "q0": "How do I book a car with RW Transport?",
     "a0": "Choose your vehicle and rental date on this website, then select Book via WhatsApp or contact our team at 0878 3170 0241. We will check availability and guide you through the booking.",
     "q1": "Can I pay directly on the website?",
@@ -485,10 +489,13 @@ function renderFleet(){
  $('#moreFleet').hidden=cars.length<=6;
  updateToggle($('#moreFleet'),fleetExpanded,'viewAll');
 }
+const defaultTitle=document.title;
+const description=document.querySelector('meta[name="description"]');
+const defaultDescription=description.content;
 function render(){
  document.documentElement.lang=language;
- document.title=`${t(document.body.dataset.page || 'home')} | RW Transport`;
- document.querySelector('meta[name="description"]').content=language==='id'?'Rental mobil RW Transport: '+FLEET.length+' pilihan armada, lepas kunci dan paket driver termasuk BBM, parkir, serta air mineral.':'RW Transport car rental: '+FLEET.length+' vehicle options, self-drive and driver packages including fuel, parking, and mineral water.';
+ document.title=language==='id' ? defaultTitle : `${t(document.body.dataset.page || 'home')} | RW Transport Batam`;
+ description.content=language==='id' ? defaultDescription : description.dataset.en;
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
  $('#language').value=language;
  for(const code of ['id','en']) $('#lang-'+code).setAttribute('aria-pressed',String(language===code));
