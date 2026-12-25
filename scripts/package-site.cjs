@@ -5,9 +5,7 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
-for (const file of fs.readdirSync(root).filter(file => file.endsWith('.html'))) {
-  fs.copyFileSync(path.join(root, file), path.join(output, file));
-}
+require('./seo.cjs')(root, output);
 // Keep source artwork and original JPEGs locally, outside the published site.
 const unusedImages = new Set(['logo-rw-green.jpg','logo-rw-transport.png','favicon.png','favicon.svg','placeholder.svg']);
 fs.cpSync(path.join(root, 'assets'), path.join(output, 'assets'), {
