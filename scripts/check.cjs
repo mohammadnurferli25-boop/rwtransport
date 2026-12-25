@@ -148,3 +148,44 @@ for(const page of pages){
  assert(!/castellotravel|6588564049|Paragon Hill/i.test(html));
  console.log(`PASS ${page}: links, IDs, ID/EN rendering${page==='booking.html'?', booking constraints and WhatsApp message':''}`);
 }
+
+// Validate the same static markup that search engines receive after packaging.
+const path = require('node:path');
+const packagePages = require('./seo.cjs');
+const output = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'rw-seo-'));
+try {
+ const origin = 'https://rental.example';
+ process.env.VERCEL_PROJECT_PRODUCTION_URL = 'rental.example';
+ delete process.env.SITE_URL;
+ packagePages('.', output);
+ const read = file => fs.readFileSync(path.join(output,file),'utf8');
+ const sitemap = read('sitemap.xml');
+ assert(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
+ assert.equal(sitemap.match(/<loc>/g).length,pages.length);
+ const titles = new Set(), descriptions = new Set();
+ for (const file of pages) {
+  const url = origin+'/'+(file==='index.html'?'':file);
+  const html = read(file);
+  assert(sitemap.includes('<loc>'+url+'</loc>'));
+  assert(html.includes('<link rel="canonical" href="'+url+'">'));
+  const [company,site,page] = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  assert.equal(company['@type'],'AutoRental');
+  assert.equal(site.url,origin+'/');
+  assert.equal(page.url,url);
+  titles.add(page.name);
+  descriptions.add(page.description);
+  if(file==='index.html')assert(html.includes('name="google-site-verification"'));
+  if(file==='faq.html'){
+   assert.equal(page.mainEntity.length,html.match(/<details>/g).length);
+   assert(page.mainEntity.every(q=>q.name && q.acceptedAnswer.text));
+  }
+ }
+ assert.equal(titles.size,pages.length);
+ assert.equal(descriptions.size,pages.length);
+ process.env.SITE_URL='https://custom.example/';
+ packagePages('.',output);
+ assert(read('sitemap.xml').includes('<loc>https://custom.example/</loc>'));
+ console.log('PASS SEO: metadata, sitemap, canonical URLs, business and FAQ schema');
+} finally {
+ fs.rmSync(output,{recursive:true,force:true});
+}

@@ -96,3 +96,13 @@ mineral water, and the booking action. Every icon is accompanied by a text label
 package benefits are explicitly grouped under “Driver package includes”. The water
 symbol uses Heroicons’ `beaker` vessel icon. Existing prices and service availability
 are unchanged.
+
+## Search metadata
+
+Run `npm run build && npm run check && node scripts/package-site.cjs` to generate
+the deployable site in `dist/`. Packaging adds canonical URLs, social previews,
+business and FAQ structured data, robots.txt and sitemap.xml. Vercel builds use
+`VERCEL_PROJECT_PRODUCTION_URL`. Set `SITE_URL` to the full public origin
+(including https://) to override it. Local previews default to http://localhost:3000.
+When rates change, update the Avanza example in faq.html and both translations
+in js/script.js alongside the fleet rates.
